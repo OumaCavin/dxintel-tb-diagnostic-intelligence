@@ -1,6 +1,9 @@
 # DxIntel
 
-AI-Enabled Multimodal TB Diagnostic Intelligence System for Kisumu and Siaya counties, Kenya.
+![DxBridge AI team mark](assets/dxbridge-ai-logo.png)
+
+**DxIntel** - AI-Enabled Multimodal TB Diagnostic Intelligence System for Kisumu and Siaya counties, Kenya.
+*Bridging healthcare data, intelligent diagnostics and timely patient care.*
 
 - **Team:** DxBridge AI - Cavin Otieno Ouma (lead), Sharon Mwangi, Brian Kipyego
 - **Programme:** ATF AI Challenge, Stage 3 proposal
@@ -11,7 +14,7 @@ AI-Enabled Multimodal TB Diagnostic Intelligence System for Kisumu and Siaya cou
 
 DxIntel is a decision-support layer for Kenya's tuberculosis diagnostic cascade. It does not replace a diagnostic test and does not overrule the national TB algorithm. It sits between the moment a person is identified as a presumptive TB case and the moment a confirmed result reaches the clinician who must act on it, and at each node it answers one question: who should be served next, and what should be done differently?
 
-The system has four layers - evidence ingestion, feature and normalisation, a multimodal decision engine, and delivery through mobile-first screens, worklists and dashboards - and three operational modules built on that engine: cascade triage and prioritisation, specimen quality and routing, and network and turnaround intelligence. Every output is a ranked worklist with a reason code, served to a named clinician who can accept, reorder or override it. Nothing is a diagnosis.
+The system has four layers - evidence ingestion, feature and normalisation, a multimodal decision engine, and delivery through mobile-first screens, worklists and dashboards - and four operational modules built on that engine: patient triage intelligence, specimen intelligence, laboratory intelligence and referral intelligence. Every output is a ranked worklist with a reason code, served to a named clinician who can accept, reorder or override it. Nothing is a diagnosis.
 
 ## The problem in numbers
 
@@ -35,10 +38,20 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | [docs/05-risk-register.md](docs/05-risk-register.md) | Risks, likelihood, mitigation, owners and triggers |
 | [docs/06-roadmap-and-team.md](docs/06-roadmap-and-team.md) | ATF stage mapping, 90-day build plan, team roles, dependencies |
 | [docs/07-partner-context-call-agenda.md](docs/07-partner-context-call-agenda.md) | Agenda and questions for the brief partner and county coordinators |
+| [docs/08-diagrams.md](docs/08-diagrams.md) | All 15 architecture, data flow, governance and evaluation diagrams, rendered |
+| [docs/diagrams/](docs/diagrams/) | The same 15 diagrams as standalone Mermaid source files |
+| [docs/09-brief-alignment.md](docs/09-brief-alignment.md) | How the proposal answers the brief as the team framed it, and where each element lives |
+| [assets/dxbridge-ai-logo.png](assets/dxbridge-ai-logo.png) | DxBridge AI team mark |
 | [docs/references.md](docs/references.md) | Annotated source list with URLs and retrieval dates |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commit format, authorship rules, repository conventions |
 | [AUTHORS.md](AUTHORS.md) | Team roles and document ownership |
 | [CITATION.cff](CITATION.cff) | Citation metadata for the repository |
+
+## Diagrams
+
+Fifteen diagrams cover the architecture, the data flow, the governance pathway, the pilot design and the scope boundaries: system context, layered architecture, container and component view, end-to-end diagnostic data flow, the triage workflow sequence, the specimen lifecycle, the decision engine control flow, the data access pathway, the data model, the 90-day build plan, the deployment topology, the cascade leak analysis, the alignment with the four components in the team brief note, the monitor and adapt cycle, and the scope boundaries.
+
+They are stored twice. The rendered versions live in [docs/08-diagrams.md](docs/08-diagrams.md), where GitHub displays them directly. The editable sources live in [docs/diagrams/](docs/diagrams/), one file per view, each holding pure Mermaid syntax with no markdown wrapper so that it renders as a diagram rather than as code. Edit the source file, then regenerate the index.
 
 ## Stage 3 preparation
 

@@ -1,0 +1,64 @@
+# Roadmap and team
+
+## 1. Programme stages
+
+| Stage | What the programme requires | Date | Team action | Status |
+| --- | --- | --- | --- | --- |
+| 1. Form a team | Registered team with confirmed members and a saved builder requirement and non-computing background | Completed | Three confirmed members, two builders, one non-computing background, one female member, three institutions | Complete |
+| 2. Choose a problem | Brief assigned and accepted | Completed | Futurelife Research Foundation brief, DxIntel | Complete |
+| 3. Submit a proposal | Proposal submitted, and every member has completed the AI School, which the programme requires before a team may submit [20] | Team deadline 2026-12-08 14:55 UTC | Submit the proposal from [../PROPOSAL.md](../PROPOSAL.md), complete the remaining lessons and certificates, link this repository | In progress |
+| 4. Team warmup | The to-do-list exercise built and deployed as a web application, with the public URL and the repository submitted for evaluation | Seven days after the proposal is completed | Build and deploy the warm-up application, keep the deployment URL in this repository | Locked until stage 3 closes |
+| 5. Pass evaluation | Submitted proposal plus a warm-up that passes AI evaluation, then mentor matching and the release of API credits and compute | Automatic on the review requirements | Prepare the mentor request and the compute plan while stage 3 closes | Locked |
+| 6. Build and submit | MVP submitted with the public repository, demonstration video, slides and accompanying documents | 90 days after stage 5, to the cohort MVP deadline of 30 April 2027; judging in May 2027 and demo days in June 2027 [21] | Run the pilot described in [04-evaluation-plan.md](04-evaluation-plan.md) | Locked |
+
+The learning gate is the binding constraint in stage 3. The team lead's own certificate shows phase one of two complete at 50 percent, so the remaining lessons and certificates for all three members are the priority alongside the submission itself [20].
+
+## 2. Ninety-day build plan
+
+| Month | Workstreams | Exit criterion |
+| --- | --- | --- |
+| 1 | Permissions and data sharing; public-data offline validation; rules-engine baseline for triage; interface contracts agreed with the partner | Data sharing agreement drafted, IRB submission lodged, rules baseline running on synthetic and public data |
+| 2 | Retrospective cascade replay on de-identified extracts; specimen routing prototype; instrument event ingestion through TIBULIMS; county baseline extraction | Replay reproduces the published cascade within tolerance; county baselines agreed with the partner |
+| 3 | Pilot setup in 8 to 12 facilities; dashboard build; shadow mode begins | Facilities onboarded, training delivered, shadow mode running with no live decisions |
+| 4 | Live operation in wedge order; override monitoring; model refinement against shadow findings | Live operation stable, override patterns analysed, fallback events documented |
+| 5 | Continued live operation; endpoint measurement; subgroup performance review | Primary endpoints on track against thresholds |
+| 6 | Evaluation and write-up; model card; demonstration assets; scale-up decision with the county | Repository, video, slides and supporting documents ready for submission |
+
+The ordering is deliberate. Nothing in months one and two depends on the permissions in month three and four, so a slow approval process does not idle the whole team.
+
+## 3. Team and allocation
+
+| Person | Role | Primary responsibility | Secondary |
+| --- | --- | --- | --- |
+| Cavin Otieno Ouma | Team lead | Proposal and evidence, partner and county relationships, product framing, evaluation protocol, submissions | Model review, demonstration script |
+| Sharon Mwangi | Member | Data and model development, TIBULIMS and KHIS2 integration, retrospective replay and validation | Shadow-mode analysis, model card |
+| Brian Kipyego | Member | Front-end and deployment, field usability, warm-up application, dashboards, demonstration assets | Courier and routing workflows, data collection templates |
+
+Three join requests are pending approval on the team record. Any change to the roster changes this allocation, so the plan is written to hold with three people and to absorb a fourth without redesign. If a member with a computing background joins, the natural allocation is to absorb the data engineering load and free the lead for partner and county work.
+
+## 4. Dependencies
+
+| Dependency | Needed for | Source | Status |
+| --- | --- | --- | --- |
+| Mentor assignment | Design review of the decision engine and the evaluation protocol | ATF mentoring process [20] | Requested at stage 5 |
+| API credits and compute | Model development and the demonstration build | Issued by the programme after stage 5 [21] | Requested at stage 5 |
+| TIBULIMS interface access | Instrument and CAD event ingestion | DNTLD-P and the brief partner | To be requested at the partner call |
+| De-identified programme extracts | Retrospective replay and county baselines | DNTLD-P, county governments, data sharing agreement | Requested at the partner call |
+| IRB approval and NACOSTI licence | Research use of health data | Relevant institutions [17] | To be drafted in month 1 |
+| Pilot facilities and staff time | Prospective evaluation | County TB coordinators of Kisumu and Siaya | To be agreed at the partner call |
+
+## 5. Repository conventions for the later stages
+
+The repository is structured so that the warm-up application and the MVP can be added without disturbing the proposal material.
+
+- Proposal and supporting documents stay at the root and in docs/.
+- The warm-up application is added under apps/warmup/ with its own deployment notes, and its public URL is recorded in docs/06-roadmap-and-team.md.
+- The MVP application is added under apps/dxintel/ with services, schemas and tests, keeping the data-access layer separate from the decision engine so that the two can be evaluated independently.
+- Public-facing artefacts, the demonstration video, the slides and the model card are added under docs/ and linked from the root README.
+
+## 6. Asks to the programme and the partner
+
+1. A named technical contact at the DNTLD-P for the TIBULIMS interface and the data sharing pathway.
+2. A context call with the brief partner and the county TB coordinators of Kisumu and Siaya, using the agenda in [07-partner-context-call-agenda.md](07-partner-context-call-agenda.md).
+3. Mentor matching that includes a reviewer who understands clinical AI deployment in a programme setting.
+4. Confirmation of the compute and API credit release schedule, so that the model work in month two is not waiting on stage five.

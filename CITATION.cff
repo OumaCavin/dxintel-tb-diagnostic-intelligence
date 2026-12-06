@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata in this file."
+title: "DxIntel: AI-Enabled Multimodal TB Diagnostic Intelligence for Kisumu and Siaya"
+abstract: "Stage 3 proposal submitted by the DxBridge AI team to the ATF AI Challenge against the Futurelife Research Foundation brief. DxIntel is a decision-support layer for Kenya's TB diagnostic cascade, covering cascade triage and prioritisation, specimen quality and routing, and network and turnaround intelligence for Kisumu and Siaya counties."
+authors:
+  - family-names: "Otieno Ouma"
+    given-names: "Cavin"
+    alias: "OumaCavin"
+team: "DxBridge AI"
+version: "0.1.0"
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/OumaCavin/dxintel-tb-diagnostic-intelligence"
+keywords:
+  - tuberculosis
+  - Kenya
+  - diagnostic cascade
+  - computer-aided detection
+  - clinical decision support
+  - public health

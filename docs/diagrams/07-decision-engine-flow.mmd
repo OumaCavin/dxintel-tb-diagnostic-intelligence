@@ -1,0 +1,19 @@
+flowchart TD
+  In["Case arrives from the presumptive register"] --> Fresh{"Freshness tolerance met<br/>for every required input?"}
+  Fresh -->|"no"| Fallback["Fallback mode<br/>national algorithm order"]
+  Fresh -->|"yes"| Missing{"Required inputs present?"}
+  Missing -->|"no"| Fallback
+  Missing -->|"yes"| Features["Feature assembly<br/>clinical, imaging, laboratory, operational, epidemiological"]
+  Features --> Fusion["Multimodal fusion<br/>cross-modal attention and calibrated output"]
+  Fusion --> Calib{"Calibration within band?"}
+  Calib -->|"no"| Fallback
+  Calib -->|"yes"| Subgroup{"Any subgroup more than 5 points<br/>below population sensitivity?"}
+  Subgroup -->|"yes"| Fallback
+  Subgroup -->|"no"| Output["Ranked worklist<br/>score, reason codes, uncertainty, engine mode"]
+  Fallback --> Output
+  Output --> Clinician{"Clinician decision"}
+  Clinician -->|"accept"| Action["Next diagnostic action"]
+  Clinician -->|"reorder or override"| Override["Override logged<br/>treated as model signal"]
+  Override --> Features
+  Action --> Monitor["Monitor turnaround, invalidity, stock, dispatch"]
+  Monitor -->|"weekly cycle"| Features

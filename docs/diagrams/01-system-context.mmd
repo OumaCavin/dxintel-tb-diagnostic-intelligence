@@ -1,0 +1,36 @@
+flowchart LR
+  Clinician["TB focal point<br/>records presumptive cases, symptom screen, HIV status"]
+  Lab["Laboratory officer<br/>specimen log and instrument results"]
+  Courier["Rider and courier<br/>pickup manifests and transit times"]
+  Programme["DNTLD-P and Ministry of Health<br/>algorithms, thresholds, approvals"]
+  NTRL["National TB Reference Laboratory<br/>and KEMRI Kisiani<br/>remote specimen logging"]
+
+  DxIntel["DxIntel<br/>AI-enabled multimodal<br/>TB diagnostic intelligence"]
+
+  Worklist["Facility worklist<br/>prioritised cases with reason codes"]
+  Dash["County dashboard<br/>cascade, turnaround, exceptions"]
+  Pack["Partner export<br/>de-identified aggregates"]
+
+  Coord["County TB coordinator"]
+  Partner["Brief partner<br/>Futurelife Research Foundation"]
+
+  TIBULIMS["TIBULIMS<br/>instrument and CAD middleware"]
+  TIBU["TIBU<br/>case-based TB notification"]
+  KHIS2["KHIS2<br/>aggregates, dashboards, ordering"]
+
+  Clinician --> DxIntel
+  Lab --> DxIntel
+  Courier --> DxIntel
+  Programme --> DxIntel
+  NTRL --> DxIntel
+
+  DxIntel --> Worklist
+  Worklist --> Clinician
+  DxIntel --> Dash
+  Dash --> Coord
+  DxIntel --> Pack
+  Pack --> Partner
+
+  DxIntel --> TIBULIMS
+  TIBULIMS --> TIBU
+  TIBU --> KHIS2

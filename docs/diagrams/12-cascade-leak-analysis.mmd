@@ -1,0 +1,11 @@
+flowchart TD
+  Workload["Outpatient workload<br/>117,331,065 in 2024"] --> Screen["Screened for TB<br/>35,961,338"]
+  Screen -->|"3.3 percent"| Presumptive["Presumptive TB cases identified<br/>1,171,802"]
+  Presumptive -->|"49 percent in 2021<br/>62 percent in 2022<br/>61 percent in 2023<br/>50 percent in 2024"| Investigated["Presumptive cases investigated<br/>587,395"]
+  Presumptive -.->|"LEAK 1<br/>584,407 never tested"| Untested["Untested presumptive cases<br/>largest single loss"]
+  Investigated -->|"12 percent"| Confirmed["Confirmed TB<br/>73,014<br/>74 percent bacteriologically, 26 percent clinically"]
+  Confirmed -.->|"LEAK 2<br/>TrueNat invalid rate 18 percent"| Invalid["Invalid and error results<br/>11,573 in 2024 on 61,364 tests"]
+  Confirmed -->|"72 percent"| Started["Started on treatment<br/>52,235"]
+  Confirmed -.->|"LEAK 3<br/>28 percent not started<br/>93 percent in 2023"| NotStarted["Confirmed cases not started on treatment<br/>verification required with the programme"]
+  Started --> Link["Treatment and outcome recorded"]
+  Link --> Reach["Missed burden<br/>26 percent of incident cases<br/>about 1,230 cases a year in the two counties"]

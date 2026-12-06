@@ -1,0 +1,24 @@
+flowchart TD
+  Start["Person presents with TB symptoms"] --> Screen["Screening and presumptive record"]
+  Screen --> Queue["Presumptive case enters the triage queue"]
+  Queue --> Score{"Decision engine<br/>inputs fresh and complete?"}
+  Score -->|"no"| Rules["Rules engine order<br/>same as national algorithm"]
+  Score -->|"yes"| Model["Fused priority score with reason codes"]
+  Rules --> Work["Prioritised worklist"]
+  Model --> Work
+  Work --> Clinician{"Clinician accepts<br/>or reorders?"}
+  Clinician -->|"override"| Log["Override captured as model signal"]
+  Log --> Work
+  Clinician -->|"accept"| Collect["Specimen collected<br/>pre-analytical quality check"]
+  Collect --> Route["Routing decision<br/>earliest completion, not shortest distance"]
+  Route --> Transit["Specimen in transit<br/>rider, courier or health worker"]
+  Transit --> Hub["Hub laboratory<br/>remote logging and verification"]
+  Hub --> Test["Molecular test<br/>GeneXpert Ultra, TrueNat, TB-LAMP"]
+  Test --> Result{"Result state"}
+  Result -->|"detected or not detected"| Dispatch["Result dispatch<br/>TIBULIMS, SMS, email"]
+  Result -->|"invalid or error"| Recollect["Recollection request with risk explanation"]
+  Recollect --> Collect
+  Dispatch --> Link["Linkage to treatment"]
+  Link --> Outcome["Outcome recorded for evaluation"]
+  Outcome --> Monitor["County network intelligence<br/>turnaround, invalidity, stock, dispatch"]
+  Monitor --> Work

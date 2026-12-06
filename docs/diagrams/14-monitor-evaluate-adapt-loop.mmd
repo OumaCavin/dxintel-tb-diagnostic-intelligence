@@ -1,0 +1,10 @@
+flowchart LR
+  Sense["Sense<br/>cascade, turnaround, invalidity,<br/>stock, dispatch, downtime"]
+  Detect["Detect<br/>exceptions and predicted failures<br/>stockout, invalid spike, courier gap"]
+  Prioritise["Prioritise<br/>rank queues by urgency,<br/>stock position and transport"]
+  Act["Act<br/>facility and county actions<br/>reallocate stock, reroute specimens"]
+  Measure["Measure<br/>endpoints against the<br/>pre-pilot baseline"]
+  Learn["Learn<br/>override patterns, model defects,<br/>subgroup performance"]
+  Sense --> Detect --> Prioritise --> Act --> Measure --> Learn --> Sense
+  Measure -->|"gates met"| Scale["Scale decision with the county"]
+  Measure -->|"gates not met"| Revert["Revert to the national algorithm order<br/>publish the reasons"]

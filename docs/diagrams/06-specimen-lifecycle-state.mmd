@@ -1,0 +1,20 @@
+stateDiagram-v2
+  [*] --> Collected
+  Collected --> QualityCheck : pre-analytical check at facility
+  QualityCheck --> Recollect : quality or volume below standard
+  Recollect --> Collected : new specimen collected
+  QualityCheck --> Routed : checks passed
+  Routed --> InTransit : pickup manifest issued
+  InTransit --> Delayed : rider or courier unavailable
+  Delayed --> InTransit : courier reassigned
+  InTransit --> Received : arrival at hub laboratory
+  Received --> Verified : remote logging and hub verification
+  Verified --> Rejected : rejection at hub
+  Rejected --> Recollect : recollection advised
+  Verified --> Tested : accepted for testing
+  Tested --> Valid : detected or not detected
+  Tested --> Invalid : invalid or error result
+  Invalid --> Recollect : recollection with risk explanation
+  Valid --> ResultReleased : result dispatch via TIBULIMS, SMS, email
+  ResultReleased --> Linked : patient linked to treatment
+  Linked --> [*]

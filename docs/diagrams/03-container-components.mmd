@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph Edge["Edge at the facility"]
+    direction TB
+    PWA["Facility PWA<br/>offline-first worklist"]
+    Sync["Sync gateway<br/>opportunistic and encrypted"]
+  end
+
+  subgraph Services["DxIntel services"]
+    direction TB
+    Ingest["Ingestion adapters<br/>TIBU, TIBULIMS, KHIS2, facility"]
+    FeatureSvc["Feature service<br/>normalisation, de-identification, freshness"]
+    EngineSvc["Decision engine<br/>fusion model, rules, fallback"]
+    AuditSvc["Audit service<br/>append-only event log"]
+    DashSvc["Dashboard service"]
+    ExportSvc["De-identified export service"]
+  end
+
+  subgraph Stores["Data stores"]
+    direction TB
+    Raw["Raw landing zone<br/>de-identified extracts"]
+    FeatureStore["Feature store"]
+    ModelReg["Model registry<br/>versioned model card"]
+  end
+
+  PWA --> Sync --> Ingest --> Raw --> FeatureSvc --> FeatureStore --> EngineSvc
+  EngineSvc --> AuditSvc
+  EngineSvc --> DashSvc
+  EngineSvc --> ExportSvc
+  ModelReg --> EngineSvc

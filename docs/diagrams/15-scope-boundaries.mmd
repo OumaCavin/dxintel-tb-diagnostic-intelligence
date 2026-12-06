@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph InScope["In scope for DxIntel"]
+    A["Prioritise who is investigated next"]
+    B["Check specimen quality before dispatch"]
+    C["Route specimens to earliest completion"]
+    D["Track the referral pathway to result"]
+    E["Show the county where the bottleneck is"]
+    F["Every output is a worklist with reason codes,<br/>accepted, reordered or overridden by a clinician"]
+  end
+
+  subgraph OutScope["Explicitly out of scope"]
+    G["Diagnosing TB"]
+    H["Replacing or reinterpreting the national algorithm"]
+    I["Re-processing chest X-rays where CAD scores already exist"]
+    J["A parallel registry, reporting channel or specimen tracker"]
+    K["Patient-identifiable data without IRB approval,<br/>NACOSTI licence, data sharing agreement and consent"]
+    L["Dependence on connectivity"]
+  end
+
+  Algo["National TB diagnostic algorithm<br/>remains the confirmatory standard"] --> InScope
+  InScope -.->|"must not replace"| OutScope

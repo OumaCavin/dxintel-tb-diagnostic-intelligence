@@ -1,0 +1,26 @@
+sequenceDiagram
+  autonumber
+  actor Patient as Patient
+  participant Clinician as TB focal point
+  participant App as DxIntel worklist
+  participant Engine as Decision engine
+  participant Courier as Rider or courier
+  participant Lab as Hub laboratory
+  participant TIBULIMS as TIBULIMS
+  participant Coord as County coordinator
+
+  Patient->>Clinician: Presents with cough, fever or weight loss
+  Clinician->>Clinician: Record presumptive case, symptom screen, HIV status
+  Clinician->>App: Submit presumptive case
+  App->>Engine: Request priority using available features
+  Engine-->>App: Score, reason codes, uncertainty flag, engine mode
+  App-->>Clinician: Worklist position with visible reasoning
+  Clinician->>App: Accept, reorder or override with a reason
+  App-->>Clinician: Pre-analytical specimen quality checklist
+  Clinician->>Courier: Specimen handed over for transport
+  Courier->>Lab: Specimen delivered and logged
+  Lab->>TIBULIMS: Instrument result published
+  TIBULIMS->>App: Result event plus dispatch status
+  App-->>Clinician: Result notification with interpretation support
+  Clinician->>Coord: Notified case and treatment initiation status
+  Engine-->>Coord: Weekly cascade, turnaround and exception report

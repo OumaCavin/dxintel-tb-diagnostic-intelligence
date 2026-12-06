@@ -1,0 +1,18 @@
+flowchart TB
+  TIBUIn["TIBU extracts"] --> Features
+  TIBULIMSIn["TIBULIMS instrument and CAD events"] --> Features
+  KHIS2In["KHIS2 aggregates"] --> Features
+  FacilityIn["Facility working data"] --> Features
+  NetworkIn["Courier, stock and downtime records"] --> Features
+
+  Features["Layer 2 - Features and normalisation<br/>clinical, imaging and CAD, laboratory,<br/>operational, epidemiological<br/>with freshness flags and de-identification"]
+
+  Features --> Engine
+
+  Engine["Layer 3 - Decision engine<br/>multimodal fusion model, rules engine with clinician-agreed weights,<br/>fallback to national algorithm order,<br/>calibration and subgroup release gates, append-only audit log"]
+
+  Engine --> Worklist["Layer 4 - Facility worklist"]
+  Engine --> Dashboard["Layer 4 - County dashboard"]
+  Engine --> CourierView["Layer 4 - Courier and routing view"]
+  Engine --> PartnerExport["Layer 4 - Partner export"]
+  Engine --> AuditConsole["Layer 4 - Audit console"]

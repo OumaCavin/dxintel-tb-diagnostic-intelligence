@@ -1,0 +1,59 @@
+erDiagram
+  PRESUMPTIVE_CASE ||--o{ SPECIMEN : produces
+  SPECIMEN ||--o{ INSTRUMENT_EVENT : tested_by
+  NETWORK_NODE ||--o{ PRESUMPTIVE_CASE : serves
+  NETWORK_NODE ||--o{ INSTRUMENT_EVENT : hosts
+  SPECIMEN }o--|| NETWORK_NODE : routed_to
+
+  PRESUMPTIVE_CASE {
+    string case_id PK
+    string facility_id FK
+    string zone_id
+    string county
+    datetime identified_at
+    string age_band
+    string sex
+    string hiv_status
+    string symptom_screen
+    float cad_score
+    float priority_score
+    string reason_codes
+    string engine_mode
+    string status
+    string override_by
+  }
+
+  SPECIMEN {
+    string specimen_id PK
+    string case_id FK
+    datetime collected_at
+    datetime received_at
+    string quality_flags
+    string target_lab_id FK
+    string transit_method
+    float invalid_risk
+    string result_state
+  }
+
+  INSTRUMENT_EVENT {
+    string event_id PK
+    string instrument_id
+    string platform
+    string facility_id FK
+    datetime run_started
+    datetime run_completed
+    string result_state
+    string cartridge_lot
+    string dispatched_via
+  }
+
+  NETWORK_NODE {
+    string node_id PK
+    string node_type
+    string tier
+    string zone_id
+    string county
+    string platforms
+    int capacity_per_day
+    string stock_positions
+  }

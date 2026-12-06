@@ -1,0 +1,14 @@
+flowchart TD
+  Need["Need for programme data"] --> Route{"Which data category?"}
+  Route -->|"published statistics and imagery"| Public["Public sources<br/>cited in the repository"]
+  Route -->|"de-identified aggregates"| DSA["Data sharing agreement<br/>with the health data controller"]
+  Route -->|"personally identifiable information"| Consent["Written data-subject consent<br/>plus data sharing agreement"]
+  Public --> NoPi["Permitted immediately<br/>no patient data held"]
+  DSA --> IRB["Institutional review board approval<br/>registered under the NACOSTI Act"]
+  Consent --> IRB
+  IRB --> Licence["NACOSTI licence"]
+  Licence --> Controller["Controller approval<br/>Cabinet Secretary for national data<br/>County Executive Committee Member for county data"]
+  Controller --> Scope["Approved purpose and scope only<br/>no onward transfer"]
+  Scope --> DPIA["Data protection impact assessment<br/>processors under contract, justified retention"]
+  DPIA --> Operate["Operate within approved scope<br/>audit log, breach notification, incident response"]
+  NoPi --> Operate

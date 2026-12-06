@@ -1,0 +1,33 @@
+flowchart LR
+  Brief["ATF brief: AI-Enabled Multimodal TB Diagnostic Intelligence<br/>complement the national algorithm with measurable decision support"]
+
+  subgraph Note["Four components named in the team brief note"]
+    direction TB
+    P["Patient triage intelligence"]
+    S["Specimen intelligence"]
+    L["Laboratory intelligence"]
+    R["Referral intelligence"]
+  end
+
+  subgraph Mod["DxIntel modules"]
+    direction TB
+    M1["Module 1<br/>Cascade triage and prioritisation"]
+    M2["Module 2<br/>Specimen quality and routing"]
+    M3["Module 3<br/>Laboratory intelligence"]
+    M4["Module 4<br/>Referral pathway tracking"]
+  end
+
+  Brief --> P
+  Brief --> S
+  Brief --> L
+  Brief --> R
+
+  P --> M1
+  S --> M2
+  L --> M3
+  R --> M4
+
+  M1 --> O1["Objective<br/>investigation rate above 50 percent"]
+  M2 --> O2["Objective<br/>invalid rate halved, routing to earliest completion"]
+  M3 --> O3["Objective<br/>specimen turnaround reduced by 30 percent"]
+  M4 --> O4["Objective<br/>treatment initiation at 90 percent"]

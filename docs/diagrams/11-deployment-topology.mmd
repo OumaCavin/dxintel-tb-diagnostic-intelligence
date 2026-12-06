@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph Zone1["Facility zone - Kisumu and Siaya"]
+    direction LR
+    Tablet["Facility tablet<br/>offline-first worklist, offline checklist"]
+    Local["Local encrypted cache<br/>de-identified, time limited"]
+    Gateway["Sync gateway<br/>opportunistic sync when connectivity returns"]
+    Tablet --> Local --> Gateway
+  end
+
+  subgraph Zone2["County zone"]
+    direction LR
+    Coord["County coordinator console<br/>dashboard and exception alerts"]
+    Courier["Courier and rider handset<br/>pickup manifest"]
+  end
+
+  subgraph Zone3["DxIntel platform - Kenya region hosting"]
+    direction LR
+    API["API gateway<br/>authentication, rate limiting"]
+    Svc["Decision and dashboard services"]
+    Store["Encrypted data stores<br/>de-identified extracts, feature store"]
+    Logs["Audit and security logs<br/>tamper evident, monitored"]
+    API --> Svc --> Store
+    Svc --> Logs
+  end
+
+  subgraph Zone4["National TB systems"]
+    direction LR
+    TIBULIMS["TIBULIMS"]
+    TIBU["TIBU"]
+    KHIS2["KHIS2"]
+    TIBULIMS --> TIBU --> KHIS2
+  end
+
+  Gateway -->|"mutual TLS, encrypted in transit and at rest"| API
+  API -->|"event interface, read only where permitted"| TIBULIMS
+  Coord --> API
+  Courier --> API
+  Logs -.->|"breach notification and incident response"| Programme["DNTLD-P and county information leads"]

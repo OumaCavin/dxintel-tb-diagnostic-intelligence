@@ -18,21 +18,49 @@ This document specifies the DxIntel platform to the level an engineering team ca
 
 ## Architecture
 
+```mermaid
+flowchart TB
+  subgraph L4["Layer 4 - Delivery"]
+    Worklist["Facility worklist"]
+    Dashboard["County dashboard"]
+    CourierView["Courier and routing view"]
+    PartnerExport["Partner export"]
+    AuditConsole["Audit console"]
+  end
+
+  subgraph L3["Layer 3 - Decision engine"]
+    Fusion["Multimodal fusion model"]
+    Rules["Rules engine with clinician-agreed weights"]
+    Fallback["Fallback to national algorithm order"]
+    Gates["Calibration and subgroup release gates"]
+    Audit["Append-only audit log"]
+  end
+
+  subgraph L2["Layer 2 - Features and normalisation"]
+    Clinical["Clinical features"]
+    Imaging["Imaging and CAD features"]
+    Lab["Laboratory features"]
+    Ops["Operational features"]
+    Epi["Epidemiological features"]
+    Fresh["Freshness flags and de-identification"]
+  end
+
+  subgraph L1["Layer 1 - Evidence ingestion"]
+    TIBUIn["TIBU extracts"]
+    TIBULIMSIn["TIBULIMS instrument and CAD events"]
+    KHIS2In["KHIS2 aggregates"]
+    FacilityIn["Facility working data"]
+    NetworkIn["Courier, stock and downtime records"]
+  end
+
+  L1 --> L2
+  L2 --> L3
+  L3 --> L4
+  Gates --> Fusion
+  Fallback --> Rules
 ```
-  Facility tablet / county laptop / partner browser
-                  |
-          Layer 4  Delivery
-   worklists | dashboards | courier view | exports
-                  |
-          Layer 3  Decision engine
-   fusion model | rules engine | fallback | audit log
-                  |
-          Layer 2  Features and normalisation
-   clinical | imaging | laboratory | operational | epidemiological
-                  |
-          Layer 1  Evidence ingestion
-   TIBULIMS | TIBU extracts | KHIS2 aggregates | facility records
-```
+
+The full set of architecture, data flow, deployment, governance and evaluation diagrams is listed in [08-diagrams.md](08-diagrams.md). The same diagrams are stored as standalone Mermaid sources in [diagrams/](diagrams/), one file per view, so each can be rendered or edited independently.
 
 ### Layer 1: evidence ingestion
 
@@ -79,17 +107,21 @@ Fallback rule, applied in this order: if the model is unavailable, if the requir
 
 ## Module specifications
 
-### Cascade triage and prioritisation
+### Patient triage intelligence
 
 Purpose: decide who is investigated next when testing capacity is short. Inputs are the presumptive register, symptom screen, HIV status, CAD score where available, clinical flags, stock levels, transport capacity and distance to the nearest functioning instrument. Output is a worklist with reason codes for the focal point and the county coordinator. Owner: facility focal point, supervised by the county coordinator. Non-goal: deciding that a person does or does not have TB.
 
-### Specimen quality and routing
+### Specimen intelligence
 
 Purpose: move the right specimen to the right laboratory without avoidable loss. It performs pre-analytical checks before the specimen leaves the facility, flags specimens at elevated risk of invalid or rejected results using local invalid-rate and rejection-history signals, and routes to the laboratory with the earliest completion time rather than the shortest distance. It extends the remote specimen logging already operated by the National Tuberculosis Reference Laboratory with AMREF and by KEMRI at Kisiani, which lets hub facilities verify specimens before they are rejected [1]. Instrument reliability feeds the routing cost model, including the Cepheid service level agreement record in which error components were resolved within five days only 54 percent of the time [1]. Owner: laboratory focal point and courier coordinator. Non-goal: replacing the existing referral system or creating a parallel specimen tracker.
 
-### Network and turnaround intelligence
+### Laboratory intelligence
 
-Purpose: make the county's bottlenecks visible and predictable. It tracks, by facility, zone and county, the investigation rate, specimen-to-result time, invalid and error rate by platform, result dispatch through TIBULIMS, SMS and email, cartridge and reagent stock against consumption, instrument downtime, and the share of specimens moved by riders against those moved by health workers. It produces the weekly view that county programmes currently assemble by hand, and flags where the next stockout, invalid-rate spike or courier failure is likely to appear. Owner: county TB coordinator. Non-goal: a national dashboard, which already exists in KHIS2 [16].
+Purpose: make laboratory capacity and its failures visible and predictable. It tracks instrument utilisation, cartridge and reagent stock against consumption, instrument downtime, error and invalid rates by platform, result dispatch through TIBULIMS, SMS and email, and maintenance service level agreement performance, which in 2024 recorded error components resolved within five days only 54 percent of the time [1]. Owner: laboratory focal point with the county TB coordinator. Non-goal: laboratory procurement decisions, which belong to the programme.
+
+### Referral intelligence
+
+Purpose: make the referral pathway visible and predictable. It tracks pickup manifests, transit times, remote specimen logging, rejection reasons at hub laboratories, and the share of specimens moved by riders against those moved by health workers [1][2]. It flags the bottleneck at the level of the TB control zone and the courier route and proposes a reroute for every exception. Owner: county TB coordinator with the courier coordinator. Non-goal: a national dashboard, which already exists in KHIS2 [16].
 
 ## Record schemas
 

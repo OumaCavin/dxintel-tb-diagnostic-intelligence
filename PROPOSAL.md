@@ -4,6 +4,7 @@
 **Programme:** ATF AI Challenge, Stage 3 proposal, against the Futurelife Research Foundation brief "AI-Enabled Multimodal TB Diagnostic Intelligence System (DxIntel)" [25]
 **Date:** 6 December 2026
 **Implementation setting:** Kisumu and Siaya counties, Kenya
+**Submission documents:** the submission-ready Word and PDF versions of this proposal are in [submission/](submission/), and this file is the source text they are built from.
 
 ## Proposal summary
 

@@ -14,7 +14,7 @@ DxIntel is built by the DxBridge AI team for the ATF AI Challenge, against a bri
 
 ## Document ownership
 
-All documents in this repository are authored by Cavin Otieno Ouma on behalf of the DxBridge AI team, and are contributed under the repository identity described in [CONTRIBUTING.md](CONTRIBUTING.md). Each workstream above owns review of the sections that implement it.
+All documents in this repository are authored by Cavin Otieno Ouma on behalf of the DxBridge AI team, and are contributed under the repository identity described in [CONTRIBUTING.md](CONTRIBUTING.md). Each workstream above owns review of the sections that implement it. The submission-ready Word and PDF versions of the proposal in [submission/](submission/) carry the same authorship in their document metadata, with the team named as the author and the lead as the creator.
 
 ## External attribution
 

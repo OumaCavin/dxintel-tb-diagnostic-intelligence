@@ -31,6 +31,8 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | Path | Contents |
 | --- | --- |
 | [PROPOSAL.md](PROPOSAL.md) | The Stage 3 proposal submitted to ATF, with the evidence base and the response to the partner's open questions |
+| [submission/DxIntel-proposal.docx](submission/DxIntel-proposal.docx) | Submission-ready Word version of the proposal, with the table of contents and page numbers resolved |
+| [submission/DxIntel-proposal.pdf](submission/DxIntel-proposal.pdf) | Submission-ready PDF version of the proposal, A4, 19 pages |
 | [docs/01-evidence-base.md](docs/01-evidence-base.md) | Kenya TB cascade data, county burden, machine-assisted detection evidence, facility capacity |
 | [docs/02-system-design.md](docs/02-system-design.md) | Architecture, the four operational modules, the decision engine, proposed record schemas |
 | [docs/03-data-access-and-ethics.md](docs/03-data-access-and-ethics.md) | Data pathways and latency, access permissions, governance, security duties |

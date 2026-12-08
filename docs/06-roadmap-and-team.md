@@ -30,11 +30,13 @@ The ordering is deliberate. Nothing in months one and two depends on the permiss
 
 | Person | Role | Primary responsibility | Secondary |
 | --- | --- | --- | --- |
-| Cavin Otieno Ouma | Team lead | Proposal and evidence, partner and county relationships, product framing, evaluation protocol, submissions | Model review, demonstration script |
-| Sharon Mwangi | Member | Data and model development, TIBULIMS and KHIS2 integration, retrospective replay and validation | Shadow-mode analysis, model card |
-| Brian Kipyego | Member | Front-end and deployment, field usability, warm-up application, dashboards, demonstration assets | Courier and routing workflows, data collection templates |
+| Cavin Otieno Ouma | Team lead | Proposal and evidence, partner and county relationships, product framing, submissions | Evaluation protocol, model review, demonstration script |
+| Brian Kipyego | Member, builder | Front-end and deployment, repository and release management, warm-up application, dashboards, demonstration assets | Courier and routing workflows, data collection templates |
+| Sharon Mwangi | Member, sector specialist | Data analysis, cascade metrics, retrospective replay and validation, evaluation protocol | Shadow-mode analysis, model card |
+| Joyrose Achieng | Member | Impact measurement, cost and benefit case, user research and communications | Pilot site feedback loop, outcome narrative |
+| Ferdinand Aywa | Member | Clinical validation, clinician liaison, pilot-site relationships, user and impact lead | Clinical review of the triage rules and thresholds |
 
-Three join requests are pending approval on the team record. Any change to the roster changes this allocation, so the plan is written to hold with three people and to absorb a fourth without redesign. If a member with a computing background joins, the natural allocation is to absorb the data engineering load and free the lead for partner and county work.
+Recruitment is closed and the team is marked complete with five confirmed members, two builders counted against a minimum of one, three non-computing study backgrounds, two female members and four institutions. Learning certificate identifiers for all five are recorded in [10-team-and-eligibility.md](10-team-and-eligibility.md). Because the roster is fixed, the allocation above is the working plan rather than a provisional one: the two builders carry the code, while the sector specialist, the business and impact lead and the clinical lead own the parts of the work that decide whether clinicians and county managers trust the system.
 
 ## 4. Dependencies
 

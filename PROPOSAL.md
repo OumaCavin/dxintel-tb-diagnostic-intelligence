@@ -1,6 +1,6 @@
 # DxIntel: AI-Enabled Multimodal TB Diagnostic Intelligence for Kisumu and Siaya
 
-**Team:** DxBridge AI - Cavin Otieno Ouma (lead), Sharon Mwangi, Brian Kipyego
+**Team:** DxBridge AI - Cavin Otieno Ouma (lead), Brian Kipyego, Sharon Mwangi, Joyrose Achieng, Ferdinand Aywa
 **Programme:** ATF AI Challenge, Stage 3 proposal, against the Futurelife Research Foundation brief "AI-Enabled Multimodal TB Diagnostic Intelligence System (DxIntel)" [25]
 **Date:** 6 December 2026
 **Implementation setting:** Kisumu and Siaya counties, Kenya
@@ -126,7 +126,19 @@ Accountability is written into the operating model rather than left to intent. T
 
 ## Delivery roadmap and team
 
-DxBridge AI is a three-member team with two builders, one non-computing background, one female member and members drawn from three institutions. The proposed allocation is product and partner liaison, held by the team lead, covering clinical framing, county relationships and the partner context call; data engineering and model development; and front-end engineering and deployment. Three join requests are pending approval and any change to the roster changes the allocation, so the plan is written to survive at three people.
+DxBridge AI is a five-member team with two builders counted against a minimum of one, three non-computing study backgrounds, two female members and members drawn from four institutions. Recruitment is closed, so the team below is the team that will build the system.
+
+| Member | Background | Workstream |
+| --- | --- | --- |
+| Cavin Otieno Ouma, lead | Mathematics and Statistics, tertiary student | Proposal and evidence, partner and county relationships, product framing, submissions |
+| Brian Kipyego | Computer Science and IT, recent graduate, qualified builder | Front-end and deployment, repository and release management, warm-up application, demonstration assets |
+| Sharon Mwangi | Mathematics and Statistics, sector specialist | Data analysis, cascade metrics, evaluation protocol, model card |
+| Joyrose Achieng | Business and Economics, marketing management | Impact measurement, cost and benefit case, user research, communications |
+| Ferdinand Aywa | Medicine and Surgery | Clinical validation, clinician liaison, user and impact lead for the pilot sites |
+
+The mix is deliberate. The programme guidance calls for a user, a business lead and an impact lead alongside the builders, and this roster supplies all three: Ferdinand Aywa brings the clinical view and the pilot-site relationships, Joyrose Achieng brings the economics and the impact measurement, and Brian Kipyego brings the development, testing and deployment experience the builder requirement asks for. Cavin Otieno Ouma holds product and partner liaison, and Sharon Mwangi owns the analysis and evaluation that the programme will judge the system on.
+
+Every member has completed the AI School learning phase and holds a learning certificate, and the certificate identifiers are recorded in the team and eligibility annex. The lead's certificate is issued at 50 percent because the full certificate is unlocked only by participation in the build phase, and it records that the learning phase requirements are met, which is worth confirming with programme staff before the submission is filed.
 
 The work follows the ATF programme stages. For Stage 3, the proposal is submitted with all AI School learning completed for every member, because the programme requires every member to have finished the AI School before a team may submit [20]. For Stage 4, the warm-up exercise is built and deployed as a web application with its public URL and repository submitted for evaluation. For Stage 5, the proposal and a successful warm-up unlock mentor matching and the compute and API credits that the model work requires. For Stage 6, the 90-day build window runs to the cohort MVP deadline of 30 April 2027, with the public repository, demonstration video, slides and supporting documents submitted, and judging taking place in May 2027 and Demo Days in June 2027 [21]. Within that window the pilot sequence is: data-sharing and ethics paperwork in months one and two; offline model validation and the rules-based triage baseline in month two; shadow mode in month three; live operation with clinician review in months four through six; evaluation, public documentation and a scale-up decision in the final month.
 
@@ -149,7 +161,7 @@ The largest risks are permissions and trust rather than modelling. Both are mana
 
 DxIntel will not replace or reinterpret the national TB diagnostic algorithm, and it will not issue a diagnosis, a treatment decision or a clinical conclusion. It will not replace CAD products already deployed by the programme, and it will not re-process chest X-rays where CAD scores are already available through TIBULIMS [3]. It will not create a parallel registry, a parallel reporting channel or a parallel specimen-tracking system, and no facility will be asked to record data twice. It will not act on patient-identifiable data without IRB approval, a NACOSTI licence, an executed data sharing agreement and the required consent [17]. It will not make claims about individual patients beyond operational prioritisation of diagnostic workflow, and it will not present predictive output as certain. It will not depend on connectivity, because a system that fails when the network does is unusable in the counties where the loss is concentrated.
 
-## Expected patient reach and the Kisumu-Siya referral network
+## Expected patient reach and the Kisumu-Siaya referral network
 
 The brief asks for expected patient reach and for the Kisumu and Siaya referral network to be clarified. The figures below are planning estimates built on published national ratios, stated openly so the partner can correct them during the context call.
 

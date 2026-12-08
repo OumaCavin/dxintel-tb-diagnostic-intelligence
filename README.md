@@ -5,7 +5,7 @@
 **DxIntel** - AI-Enabled Multimodal TB Diagnostic Intelligence System for Kisumu and Siaya counties, Kenya.
 *Bridging healthcare data, intelligent diagnostics and timely patient care.*
 
-- **Team:** DxBridge AI - Cavin Otieno Ouma (lead), Sharon Mwangi, Brian Kipyego
+- **Team:** DxBridge AI - Cavin Otieno Ouma (lead), Brian Kipyego, Sharon Mwangi, Joyrose Achieng, Ferdinand Aywa
 - **Programme:** ATF AI Challenge, Stage 3 proposal
 - **Partner brief:** Futurelife Research Foundation, "AI-Enabled Multimodal TB Diagnostic Intelligence System (DxIntel)"
 - **Status:** Proposal submitted for partner review, team deadline 2026-12-08 14:55 UTC
@@ -32,7 +32,7 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | --- | --- |
 | [PROPOSAL.md](PROPOSAL.md) | The Stage 3 proposal submitted to ATF, with the evidence base and the response to the partner's open questions |
 | [docs/01-evidence-base.md](docs/01-evidence-base.md) | Kenya TB cascade data, county burden, machine-assisted detection evidence, facility capacity |
-| [docs/02-system-design.md](docs/02-system-design.md) | Architecture, the three modules, the decision engine, proposed record schemas |
+| [docs/02-system-design.md](docs/02-system-design.md) | Architecture, the four operational modules, the decision engine, proposed record schemas |
 | [docs/03-data-access-and-ethics.md](docs/03-data-access-and-ethics.md) | Data pathways and latency, access permissions, governance, security duties |
 | [docs/04-evaluation-plan.md](docs/04-evaluation-plan.md) | Baselines, validation sequence, pilot thresholds, analysis methods |
 | [docs/05-risk-register.md](docs/05-risk-register.md) | Risks, likelihood, mitigation, owners and triggers |
@@ -41,6 +41,7 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | [docs/08-diagrams.md](docs/08-diagrams.md) | All 15 architecture, data flow, governance and evaluation diagrams, rendered |
 | [docs/diagrams/](docs/diagrams/) | The same 15 diagrams as standalone Mermaid source files |
 | [docs/09-brief-alignment.md](docs/09-brief-alignment.md) | How the proposal answers the brief as the team framed it, and where each element lives |
+| [docs/10-team-and-eligibility.md](docs/10-team-and-eligibility.md) | The five-member roster, learning certificate identifiers and the eligibility checklist |
 | [assets/dxbridge-ai-logo.png](assets/dxbridge-ai-logo.png) | DxBridge AI team mark |
 | [docs/references.md](docs/references.md) | Annotated source list with URLs and retrieval dates |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commit format, authorship rules, repository conventions |
@@ -59,7 +60,7 @@ The programme requires every team member to complete the AI School before a team
 
 1. Submit the proposal text from [PROPOSAL.md](PROPOSAL.md) on the team dashboard.
 2. Book the partner context call using [docs/07-partner-context-call-agenda.md](docs/07-partner-context-call-agenda.md).
-3. Complete all remaining AI School lessons and confirm the learning certificates for all three members.
+3. Complete all remaining AI School lessons and confirm the learning certificates for all five members.
 4. Link this repository to the team record on the ATF dashboard.
 
 After the proposal is accepted, the warm-up exercise is built and deployed as a web application with its public URL and this repository submitted for evaluation. The build phase that follows has 90 days, ending at the cohort MVP deadline of 30 April 2027, with a public repository, demonstration video, slides and supporting documents submitted for judging in May 2027.

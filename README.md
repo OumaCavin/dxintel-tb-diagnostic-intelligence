@@ -5,6 +5,8 @@
 **DxIntel** - AI-Enabled Multimodal TB Diagnostic Intelligence System for Kisumu and Siaya counties, Kenya.
 *Bridging healthcare data, intelligent diagnostics and timely patient care.*
 
+**For ATF reviewers:** the submission-ready proposal is in [submission/](submission/) as [Word](submission/DxIntel-proposal.docx) and [PDF](submission/DxIntel-proposal.pdf). The source text is [PROPOSAL.md](PROPOSAL.md), the evidence is in [docs/01-evidence-base.md](docs/01-evidence-base.md), the diagrams are in [docs/08-diagrams.md](docs/08-diagrams.md) and the team and eligibility record is in [docs/10-team-and-eligibility.md](docs/10-team-and-eligibility.md).
+
 - **Team:** DxBridge AI - Cavin Otieno Ouma (lead), Brian Kipyego, Sharon Mwangi, Joyrose Achieng, Ferdinand Aywa
 - **Programme:** ATF AI Challenge, Stage 3 proposal
 - **Partner brief:** Futurelife Research Foundation, "AI-Enabled Multimodal TB Diagnostic Intelligence System (DxIntel)"

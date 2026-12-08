@@ -1,5 +1,7 @@
 # Diagrams
 
+Nineteen diagrams are stored in this repository. Four of them, numbered 16 to 19, are print layouts: they carry the same information as their full counterparts but are arranged in horizontal stages so that the text stays legible at A4 width. They are the figures used in the submission documents.
+
 Every diagram in this repository is stored twice: as a standalone Mermaid source file under [diagrams/](diagrams/) that holds pure Mermaid syntax with no markdown wrapper, and rendered inline below so that GitHub displays it directly. The rendered copies are generated from the source files, so editing a source file and regenerating this page keeps the two in step.
 
 | Source | View |
@@ -19,6 +21,10 @@ Every diagram in this repository is stored twice: as a standalone Mermaid source
 | [diagrams/13-brief-component-alignment.mmd](diagrams/13-brief-component-alignment.mmd) | Alignment with the four components in the team brief note |
 | [diagrams/14-monitor-evaluate-adapt-loop.mmd](diagrams/14-monitor-evaluate-adapt-loop.mmd) | Monitor, evaluate and adapt cycle |
 | [diagrams/15-scope-boundaries.mmd](diagrams/15-scope-boundaries.mmd) | Scope boundaries |
+| [diagrams/16-cascade-path-print.mmd](diagrams/16-cascade-path-print.mmd) | Cascade path and leaks, print layout |
+| [diagrams/17-decision-engine-print.mmd](diagrams/17-decision-engine-print.mmd) | Decision engine and fallback, print layout |
+| [diagrams/18-data-access-path-print.mmd](diagrams/18-data-access-path-print.mmd) | Data access pathway, print layout |
+| [diagrams/19-end-to-end-path-print.mmd](diagrams/19-end-to-end-path-print.mmd) | End-to-end patient path, print layout |
 
 ## System context
 
@@ -539,3 +545,94 @@ flowchart TB
 ```
 
 Source: [diagrams/15-scope-boundaries.mmd](diagrams/15-scope-boundaries.mmd)
+
+## Cascade path and leaks, print layout
+
+The cascade in three horizontal stages, laid out for the A4 proposal so that the printed text stays legible. It is the print variant of the fuller leak analysis below.
+
+```mermaid
+flowchart TB
+  subgraph R1["Stage 1 - identification and investigation"]
+    direction LR
+    A1["36,961,338<br/>screened for TB"] --> A2["1,171,802 presumptive<br/>584,407 never investigated"] --> A3["587,395 investigated<br/>50 percent in 2024"]
+  end
+  subgraph R2["Stage 2 - confirmation and treatment"]
+    direction LR
+    B1["73,014 confirmed<br/>11,573 invalid results"] --> B2["52,235 started treatment<br/>72 percent in 2024"] --> B3["26 percent of incident<br/>cases never notified"]
+  end
+  subgraph R3["Where DxIntel acts"]
+    direction LR
+    C1["Triage the presumptive queue"] --> C2["Route the specimen and the result"] --> C3["Close the referral gap"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```
+
+
+## Decision engine and fallback, print layout
+
+The decision engine in three stages, from freshness checks through fusion and calibration to the ranked worklist and the named clinician. The print variant of the full control flow.
+
+```mermaid
+flowchart TB
+  subgraph R1["Inputs and freshness checks"]
+    direction LR
+    A1["Case, imaging, laboratory,<br/>operational and epidemiological inputs"] --> A2{"Fresh, complete<br/>and consistent?"} --> A3["Fallback:<br/>national algorithm order"]
+  end
+  subgraph R2["Fusion and calibration"]
+    direction LR
+    B1["Multimodal fusion<br/>cross-modal attention"] --> B2{"Calibrated<br/>within band?"} --> B3["Fallback:<br/>national algorithm order"]
+  end
+  subgraph R3["Output and human decision"]
+    direction LR
+    C1["Ranked worklist<br/>score, reason codes, uncertainty"] --> C2["Named clinician<br/>accepts, reorders or overrides"] --> C3["Override logged<br/>as a model signal"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```
+
+
+## Data access pathway, print layout
+
+The data access pathway in three stages, from data categories through agreements and approvals to operation inside the approved scope. The print variant of the full governance flow.
+
+```mermaid
+flowchart TB
+  subgraph R1["Data categories"]
+    direction LR
+    A1["Published statistics<br/>and imagery"] --> A2["De-identified aggregates"] --> A3["Personally identifiable data"]
+  end
+  subgraph R2["Agreements and approvals"]
+    direction LR
+    B1["Data sharing agreement<br/>with the health data controller"] --> B2["Institutional review board<br/>under the NACOSTI Act"] --> B3["NACOSTI licence and<br/>controller approval"]
+  end
+  subgraph R3["Operation inside the approved scope"]
+    direction LR
+    C1["Data protection impact<br/>assessment and processors"] --> C2["Approved purpose only<br/>no onward transfer"] --> C3["Audit log, breach notification<br/>and incident response"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```
+
+
+## End-to-end patient path, print layout
+
+The path of a presumptive case through the facility, the laboratory and the result, with the point where data enters. The print variant of the full diagnostic data flow.
+
+```mermaid
+flowchart TB
+  subgraph R1["At the facility"]
+    direction LR
+    A1["Presumptive case<br/>enters the queue"] --> A2["Ranked worklist<br/>with reason codes"] --> A3["Specimen collected<br/>and quality checked"]
+  end
+  subgraph R2["In the laboratory"]
+    direction LR
+    B1["Routing decision<br/>earliest completion"] --> B2["Hub laboratory<br/>remote logging and verification"] --> B3["Molecular result<br/>dispatched through TIBULIMS"]
+  end
+  subgraph R3["After the result"]
+    direction LR
+    C1["Result reaches<br/>the clinician"] --> C2["Linkage to treatment"] --> C3["County network intelligence<br/>turnaround, invalidity, stock"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```

@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph R1["Inputs and freshness checks"]
+    direction LR
+    A1["Case, imaging, laboratory,<br/>operational and epidemiological inputs"] --> A2{"Fresh, complete<br/>and consistent?"} --> A3["Fallback:<br/>national algorithm order"]
+  end
+  subgraph R2["Fusion and calibration"]
+    direction LR
+    B1["Multimodal fusion<br/>cross-modal attention"] --> B2{"Calibrated<br/>within band?"} --> B3["Fallback:<br/>national algorithm order"]
+  end
+  subgraph R3["Output and human decision"]
+    direction LR
+    C1["Ranked worklist<br/>score, reason codes, uncertainty"] --> C2["Named clinician<br/>accepts, reorders or overrides"] --> C3["Override logged<br/>as a model signal"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3

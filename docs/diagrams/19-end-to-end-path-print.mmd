@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph R1["At the facility"]
+    direction LR
+    A1["Presumptive case<br/>enters the queue"] --> A2["Ranked worklist<br/>with reason codes"] --> A3["Specimen collected<br/>and quality checked"]
+  end
+  subgraph R2["In the laboratory"]
+    direction LR
+    B1["Routing decision<br/>earliest completion"] --> B2["Hub laboratory<br/>remote logging and verification"] --> B3["Molecular result<br/>dispatched through TIBULIMS"]
+  end
+  subgraph R3["After the result"]
+    direction LR
+    C1["Result reaches<br/>the clinician"] --> C2["Linkage to treatment"] --> C3["County network intelligence<br/>turnaround, invalidity, stock"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3

@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph R1["Data categories"]
+    direction LR
+    A1["Published statistics<br/>and imagery"] --> A2["De-identified aggregates"] --> A3["Personally identifiable data"]
+  end
+  subgraph R2["Agreements and approvals"]
+    direction LR
+    B1["Data sharing agreement<br/>with the health data controller"] --> B2["Institutional review board<br/>under the NACOSTI Act"] --> B3["NACOSTI licence and<br/>controller approval"]
+  end
+  subgraph R3["Operation inside the approved scope"]
+    direction LR
+    C1["Data protection impact<br/>assessment and processors"] --> C2["Approved purpose only<br/>no onward transfer"] --> C3["Audit log, breach notification<br/>and incident response"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3

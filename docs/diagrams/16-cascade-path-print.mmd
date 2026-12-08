@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph R1["Stage 1 - identification and investigation"]
+    direction LR
+    A1["36,961,338<br/>screened for TB"] --> A2["1,171,802 presumptive<br/>584,407 never investigated"] --> A3["587,395 investigated<br/>50 percent in 2024"]
+  end
+  subgraph R2["Stage 2 - confirmation and treatment"]
+    direction LR
+    B1["73,014 confirmed<br/>11,573 invalid results"] --> B2["52,235 started treatment<br/>72 percent in 2024"] --> B3["26 percent of incident<br/>cases never notified"]
+  end
+  subgraph R3["Where DxIntel acts"]
+    direction LR
+    C1["Triage the presumptive queue"] --> C2["Route the specimen and the result"] --> C3["Close the referral gap"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3

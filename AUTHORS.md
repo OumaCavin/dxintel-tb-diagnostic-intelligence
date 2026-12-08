@@ -6,7 +6,7 @@ DxIntel is built by the DxBridge AI team for the ATF AI Challenge, against a bri
 
 | Person | Team role | Background | Workstream |
 | --- | --- | --- | --- |
-| Cavin Otieno Ouma | Lead | Mathematics and Statistics, tertiary student | Proposal and evidence, partner and county relationships, product framing, evaluation protocol, submissions |
+| Cavin Otieno Ouma | Lead | Computer Science and Public Health Data Science, tertiary student | Proposal and evidence, partner and county relationships, product framing, evaluation protocol, submissions |
 | Brian Kipyego | Member, builder | Computer Science, IT and software engineering, recent graduate | Front-end and deployment, repository and release management, warm-up application, demonstration assets |
 | Sharon Mwangi | Member, sector specialist | Mathematics and Statistics | Data analysis, cascade metrics, evaluation protocol, model card |
 | Joyrose Achieng | Member | Business and Economics, marketing management | Impact measurement, cost and benefit case, user research, communications |

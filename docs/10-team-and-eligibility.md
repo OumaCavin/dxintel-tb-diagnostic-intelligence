@@ -6,7 +6,7 @@ This annex records the five confirmed members of DxBridge AI, their learning cer
 
 | Member | Team role | Institution | Field of study | Learning certificate ID | Lessons |
 | --- | --- | --- | --- | --- | --- |
-| Cavin Otieno Ouma | Lead | United States International University Africa | Mathematics and Statistics, tertiary student | 6ae4e4d9e3db6e50820bcad8 | Learning phase complete, certificate issued at 50 percent |
+| Cavin Otieno Ouma | Lead | United States International University Africa | Computer Science and Public Health Data Science, tertiary student | 6ae4e4d9e3db6e50820bcad8 | Learning phase complete, certificate issued at 50 percent |
 | Brian Kipyego | Member, builder | Jaramogi Oginga Odinga University of Science and Technology | Computer Science, IT and software engineering, recent graduate | 6ae6e04ac2fc017e1903cdc7 | All lessons complete |
 | Sharon Mwangi | Member, sector specialist | United States International University Africa | Mathematics and Statistics | 6adbcc98ac05bbd04d0783a7 | All lessons complete |
 | Joyrose Achieng | Member | Maseno University | Business and Economics, marketing management | 6b0843aecf4aa47d1a02983f | All lessons complete |
@@ -20,7 +20,7 @@ Every certificate identifier above resolves on the ATF verification page at lear
 | --- | --- | --- |
 | Team size | 3 to 5 confirmed members | Met, 5 confirmed |
 | Builder requirement | At least one qualified builder | Met, 2 builders counted, none awaiting confirmation |
-| Non-computing background | At least one non-computing study background | Met, 3 non-computing backgrounds |
+| Non-computing background | At least one non-computing study background | Met, 3 non-computing backgrounds: mathematics and statistics, business and economics, and medicine and surgery, so the requirement holds without counting the lead |
 | Learning completion | Every member completes all 40 lessons and holds a learning certificate | Met for all five, with one reading point below |
 | Team mix guidance | Include a user, business and impact lead | Met: Ferdinand Aywa as user and domain lead, Joyrose Achieng as business and impact lead, Brian Kipyego as builder |
 | Team formation | Recruitment closed to new join requests | Done, the team is marked complete |
@@ -36,9 +36,9 @@ The roster above is what the members have confirmed directly. The ATF platform p
 | Ferdinand Aywa | Education level | Secondary | Medicine and Surgery MBChB in progress, tertiary student | Correct the level on the platform |
 | Ferdinand Aywa | Field of study | Health/Medicine | Medicine and Surgery | Align the wording |
 | Ferdinand Aywa | Preferred role | Sector specialist | Matches the workstream assigned here, clinical validation and pilot-site liaison | No action, recorded for the team mix check |
-| Cavin Otieno Ouma | Institution and faculty | The ethics correspondence for the separate study is headed Department of Mathematics, Faculty of Science and Technology, University of Nairobi | Mathematics and Statistics at USIU-A | Confirm which institution holds the programme registration for the challenge and make the two records agree |
+| Cavin Otieno Ouma | Field of study | Mathematics/Statistics | Computer Science and Public Health Data Science | Update the platform record to the corrected background |
 
-Nothing in this table changes the eligibility rules as they stand. The team still has five confirmed members, two builders, three non-computing backgrounds and two female members, and the non-computing requirement is met several times over. The reason to fix the fields is that a reviewer reading the platform record, and not this annex, should see the same team the annex describes.
+Nothing in this table changes the eligibility rules as they stand. The team still has five confirmed members, two builders, three members with non-computing study backgrounds and two female members, and the non-computing requirement is met several times over. The reason to fix the fields is that a reviewer reading the platform record, and not this annex, should see the same team the annex describes.
 
 ## The one reading point on the lead's certificate
 

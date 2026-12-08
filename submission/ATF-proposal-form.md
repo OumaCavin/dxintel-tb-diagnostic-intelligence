@@ -92,17 +92,20 @@ The proposal, its evidence base and every figure are in the public repository gi
 | Offline validation and rules baseline documented | 5 February 2027 | The national algorithm order encoded, the retrospective replay running, and the model card skeleton written. |
 | Shadow mode live in Kisumu and Siaya | 20 March 2027 | The worklist running in the pilot facilities with clinicians not yet seeing it, and its proposals compared with real decisions. |
 | Live operation, evaluation and scale decision | 30 April 2027 | Twelve weeks of live data at each pilot facility, the evaluation report and model card published, and the county scale decision recorded. |
-
 ## Success indicators
 
-- **Main aim:** Improve early diagnosis and detection (Aim selection to pick in the portal)
-  By 30 April 2027, at least 65 percent of presumptive TB cases registered in TIBU at the pilot facilities receive a bacteriological test within 24 hours, against the 50 percent national rate recorded in 2024, sustained over twelve weeks of live operation.
 
-- **Main aim:** Reduce invalid and wasted specimens (Aim selection to pick in the portal)
-  Invalid and rejected specimens fall below 8 percent at the pilot facilities within twelve weeks of live operation, against the 18 percent invalid rate recorded for TrueNat across 61,364 tests nationally in 2024.
+Main aim (dropdown): Social impact
 
-- **Main aim:** Improve linkage from result to treatment (Aim selection to pick in the portal)
-  90 percent of confirmed presumptive TB cases start treatment within 14 days of result release at the pilot facilities within twelve weeks of live operation, against the 72 percent recorded nationally in 2024, which is flagged for verification with the programme.
+Explain the aim and an example outcome (96 words, limit 100):
+
+The aim is social impact: fewer people in Kisumu and Siaya are identified as presumptive for tuberculosis and then lost before a result reaches the clinician who must act. An example outcome: a woman in Siaya who presents with a cough in month two of live operation is investigated the same day rather than the following week, because the worklist places her ahead of forty other presumptive cases on the strength of her symptoms and X-ray, and a named clinician confirms the order. Nothing about her care was automated; what changed was who was seen first.
+
+| Indicator | Measurement | Target |
+| --- | --- | --- |
+| Share of presumptive TB cases tested within 24 hours at pilot facilities | TIBU registration and specimen event timestamps per facility, against that facility own baseline | 65 percent or more by 30 April 2027, sustained over twelve weeks of live operation, against the 50 percent national rate recorded in 2024 |
+| Invalid and rejected specimen rate at pilot facilities | TIBULIMS instrument results and hub laboratory rejection records per 100 specimens collected | Below 8 percent within twelve weeks of live operation, against the 18 percent invalid rate recorded for TrueNat across 61,364 tests nationally in 2024 |
+| Share of confirmed presumptive TB cases starting treatment within 14 days of result release | TIBU result-release and treatment-start timestamps linked by case notification number | 90 percent within twelve weeks of live operation, against the 72 percent recorded nationally in 2024, which is flagged for verification with the programme |
 
 ## Mentor support
 

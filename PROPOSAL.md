@@ -14,6 +14,47 @@ Kenya already owns the instruments - GeneXpert MTB/RIF Ultra, TrueNat, TB-LAMP, 
 
 The scope is deliberately narrow and measurable. In Kisumu and Siaya counties the pilot targets three objectives: raise the share of presumptive TB cases that receive a diagnostic test above the 50 percent national level recorded in 2024 [1]; reduce invalid and rejected specimens, with TrueNat reporting an 18 percent invalid rate in 2024 and GeneXpert a 2 percent error rate [1]; and close the gap between confirmed TB and treatment initiation, where 72 percent of confirmed presumptive cases started treatment in 2024 [1]. Every component is subordinate to the existing national algorithm and the existing reporting systems, and the system is designed to be switched off without disrupting care.
 
+```mermaid
+flowchart LR
+  Clinician["TB focal point<br/>records presumptive cases, symptom screen, HIV status"]
+  Lab["Laboratory officer<br/>specimen log and instrument results"]
+  Courier["Rider and courier<br/>pickup manifests and transit times"]
+  Programme["DNTLD-P and Ministry of Health<br/>algorithms, thresholds, approvals"]
+  NTRL["National TB Reference Laboratory<br/>and KEMRI Kisiani<br/>remote specimen logging"]
+
+  DxIntel["DxIntel<br/>AI-enabled multimodal<br/>TB diagnostic intelligence"]
+
+  Worklist["Facility worklist<br/>prioritised cases with reason codes"]
+  Dash["County dashboard<br/>cascade, turnaround, exceptions"]
+  Pack["Partner export<br/>de-identified aggregates"]
+
+  Coord["County TB coordinator"]
+  Partner["Brief partner<br/>Futurelife Research Foundation"]
+
+  TIBULIMS["TIBULIMS<br/>instrument and CAD middleware"]
+  TIBU["TIBU<br/>case-based TB notification"]
+  KHIS2["KHIS2<br/>aggregates, dashboards, ordering"]
+
+  Clinician --> DxIntel
+  Lab --> DxIntel
+  Courier --> DxIntel
+  Programme --> DxIntel
+  NTRL --> DxIntel
+
+  DxIntel --> Worklist
+  Worklist --> Clinician
+  DxIntel --> Dash
+  Dash --> Coord
+  DxIntel --> Pack
+  Pack --> Partner
+
+  DxIntel --> TIBULIMS
+  TIBULIMS --> TIBU
+  TIBU --> KHIS2
+```
+
+*Figure 1. DxIntel in context: the actors and systems around Kenya TB diagnostic cascade.*
+
 ## Diagnostic cascade loss and the two-county setting
 
 Kenya notified 96,865 drug-susceptible TB cases in 2024 against an estimated 124,000 incident cases, a treatment coverage of 78 percent that rose from 68 percent in 2023. Incident cases notified, new and relapse combined, were 88,895, a case detection rate of 74 percent, and the national notification rate was 204 per 100,000 population [1]. A quarter of incident disease is missing from the books. That figure is the visible symptom of a more specific failure: the loss happens in the middle of the pathway, between presumptive identification and investigation.
@@ -35,6 +76,26 @@ Source: Division of National Tuberculosis, Leprosy and Lung Disease Program, Ann
 Two leaks dominate the picture. The first is the investigation step: 584,407 people identified as presumptive in 2024 never received a TB test, because the proportion investigated fell from 61 percent to 50 percent while the presumptive pool grew 39 percent in a single year [1]. The second is specimen quality and instrument reliability: TrueNat, the point-of-care molecular platform scaled to 78 devices nationally, produced 11,573 error and invalid results across 61,364 tests in 2024, an 18 percent invalid rate against 8 percent in 2023, which the programme itself attributes to training, quality assurance, device maintenance and cartridge handling [1]. A third signal is more ambiguous and must be verified with the programme: of 73,014 confirmed presumptive cases, 52,235 started treatment, 72 percent, against 93 percent in 2023 [1]. A fall of that magnitude in one year may reflect a genuine collapse in linkage or a change in reporting definitions. It is treated here as an open verification item, not a claim.
 
 The two counties are not a generic setting. In 2024 Siaya recorded the highest TB/HIV coinfection rate in Kenya at 57 percent and Kisumu the third highest at 54 percent, against a national rate of 25 percent; in 2023 the same two counties led at 52 and 57 percent respectively, so the pattern is stable rather than a one-year artefact [1][2]. Siaya achieved 100 percent HIV testing among notified TB cases, and Kisumu hosts the KEMRI TB Laboratory at Kisian, one of the national reference sites that receives culture and drug susceptibility testing specimens [1]. Both counties sit in the twelve-county high-burden cohort for the USAID TB ARC II pilot and the TB-LAMP rollout, so both are already inside the donor-supported intensification machinery rather than outside it [1]. The 2019 census gives Kisumu 1,155,574 residents and Siaya 993,183, a combined 2,148,757, and the two counties are contiguous along the Winam Gulf, which makes a shared referral corridor physically plausible [22][23].
+
+```mermaid
+flowchart TB
+  subgraph R1["Stage 1 - identification and investigation"]
+    direction LR
+    A1["36,961,338<br/>screened for TB"] --> A2["1,171,802 presumptive<br/>584,407 never investigated"] --> A3["587,395 investigated<br/>50 percent in 2024"]
+  end
+  subgraph R2["Stage 2 - confirmation and treatment"]
+    direction LR
+    B1["73,014 confirmed<br/>11,573 invalid results"] --> B2["52,235 started treatment<br/>72 percent in 2024"] --> B3["26 percent of incident<br/>cases never notified"]
+  end
+  subgraph R3["Where DxIntel acts"]
+    direction LR
+    C1["Triage the presumptive queue"] --> C2["Route the specimen and the result"] --> C3["Close the referral gap"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```
+
+*Figure 2. Where the 2024 cascade loses people and where DxIntel intervenes.*
 
 ## Evidence base for machine-assisted detection in Kenya
 
@@ -60,9 +121,63 @@ The regulatory and normative boundary is clear and should be stated plainly to r
 
 The platform is four layers: an evidence ingestion layer, a feature and normalisation layer, a multimodal decision engine, and a delivery layer of mobile-first web screens, worklists and dashboards. It is offline-tolerant by design, because inconsistent electricity, connectivity and human-resource capacity are named as persistent barriers to the CAD and CXR rollout [3], and because facilities in the target counties work in conditions where a tablet must function for a shift without a network.
 
+```mermaid
+flowchart TB
+  TIBUIn["TIBU extracts"] --> Features
+  TIBULIMSIn["TIBULIMS instrument and CAD events"] --> Features
+  KHIS2In["KHIS2 aggregates"] --> Features
+  FacilityIn["Facility working data"] --> Features
+  NetworkIn["Courier, stock and downtime records"] --> Features
+
+  Features["Layer 2 - Features and normalisation<br/>clinical, imaging and CAD, laboratory,<br/>operational, epidemiological<br/>with freshness flags and de-identification"]
+
+  Features --> Engine
+
+  Engine["Layer 3 - Decision engine<br/>multimodal fusion model, rules engine with clinician-agreed weights,<br/>fallback to national algorithm order,<br/>calibration and subgroup release gates, append-only audit log"]
+
+  Engine --> Worklist["Layer 4 - Facility worklist"]
+  Engine --> Dashboard["Layer 4 - County dashboard"]
+  Engine --> CourierView["Layer 4 - Courier and routing view"]
+  Engine --> PartnerExport["Layer 4 - Partner export"]
+  Engine --> AuditConsole["Layer 4 - Audit console"]
+```
+
+*Figure 3. The four layers of the DxIntel platform.*
+
 ### Patient triage intelligence
 
 The first module ranks presumptive TB cases awaiting investigation so that scarce molecular testing capacity reaches the cases with the highest probability of TB and the highest consequence of delay. Inputs are the facility's presumptive register, symptom screen, HIV status and ART status where recorded, chest X-ray and CAD score where available, age, body mass index, previous TB history, stock levels of cartridges and reagents, courier capacity, distance to the nearest functioning instrument, and the facility's own turnaround history. The output is a worklist for the TB focal point and the county coordinator, with an explanation for each position and a manual override that is logged. The baseline implementation is a transparent rules engine with weights agreed with clinicians; the learned ranking model replaces the weights only after it beats the rules on held-out retrospective data.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Patient as Patient
+  participant Clinician as TB focal point
+  participant App as DxIntel worklist
+  participant Engine as Decision engine
+  participant Courier as Rider or courier
+  participant Lab as Hub laboratory
+  participant TIBULIMS as TIBULIMS
+  participant Coord as County coordinator
+
+  Patient->>Clinician: Presents with cough, fever or weight loss
+  Clinician->>Clinician: Record presumptive case, symptom screen, HIV status
+  Clinician->>App: Submit presumptive case
+  App->>Engine: Request priority using available features
+  Engine-->>App: Score, reason codes, uncertainty flag, engine mode
+  App-->>Clinician: Worklist position with visible reasoning
+  Clinician->>App: Accept, reorder or override with a reason
+  App-->>Clinician: Pre-analytical specimen quality checklist
+  Clinician->>Courier: Specimen handed over for transport
+  Courier->>Lab: Specimen delivered and logged
+  Lab->>TIBULIMS: Instrument result published
+  TIBULIMS->>App: Result event plus dispatch status
+  App-->>Clinician: Result notification with interpretation support
+  Clinician->>Coord: Notified case and treatment initiation status
+  Engine-->>Coord: Weekly cascade, turnaround and exception report
+```
+
+*Figure 4. The triage workflow from presumptive case to ranked worklist.*
 
 ### Specimen intelligence
 
@@ -80,6 +195,26 @@ The fourth module follows the specimen through the referral pathway. It tracks p
 
 The decision engine fuses the modalities rather than concatenating them, following the cross-modal attention and contrastive pre-training approach that produced the strongest published fusion results [9][10]. Every output carries a calibrated probability, the evidence that drove it, and an uncertainty flag. Two rules govern behaviour. When inputs are missing or stale, the system falls back to the existing national algorithm order rather than inventing a ranking, so that sparse data degrades into current practice instead of into error. And the system never advances a patient into treatment: it proposes the next diagnostic action to a named clinician, and every proposal, acceptance, override and rejection is written to an audit log that the county can review. Behaviour that a clinician consistently overrides is treated as a modelling defect and fed back into the evaluation cycle.
 
+```mermaid
+flowchart TB
+  subgraph R1["Inputs and freshness checks"]
+    direction LR
+    A1["Case, imaging, laboratory,<br/>operational and epidemiological inputs"] --> A2{"Fresh, complete<br/>and consistent?"} --> A3["Fallback:<br/>national algorithm order"]
+  end
+  subgraph R2["Fusion and calibration"]
+    direction LR
+    B1["Multimodal fusion<br/>cross-modal attention"] --> B2{"Calibrated<br/>within band?"} --> B3["Fallback:<br/>national algorithm order"]
+  end
+  subgraph R3["Output and human decision"]
+    direction LR
+    C1["Ranked worklist<br/>score, reason codes, uncertainty"] --> C2["Named clinician<br/>accepts, reorders or overrides"] --> C3["Override logged<br/>as a model signal"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```
+
+*Figure 5. The decision engine, its fallback path and the human decision.*
+
 ## Data access and integration architecture
 
 The integration architecture has to respect how Kenya's TB information actually moves. TIBU is the web-based Kenya Tuberculosis Surveillance System, launched in 2012, with a mobile application used by sub-county TB coordinators for point-of-care collection of case-based data, supported by TIBU lite at facility level and a web-based Patient Management System for routine data use [16]. TIBULIMS is the middleware that connects instruments that were never designed to talk to each other, centralising GeneXpert, TrueNat and CAD screening outputs before transfer into TIBU and then to KHIS2 [3]. Case-based data is aggregated and uploaded to KHIS2 on a quarterly basis for programme review, and TIBU is hosted on the Kenya country cloud server with data export in JSON and XML and APIs integrated with KHIS2 [16]. Kenya's parliamentary reporting on the same period confirms the integration of KHIS2 with TIBU, the extension of facility-based reporting through TIBU lite to all sub-counties, and the roll-out of remote logging for TB, malaria and HIV samples as a turnaround-time intervention [28].
@@ -87,6 +222,26 @@ The integration architecture has to respect how Kenya's TB information actually 
 Two consequences follow. First, the reporting latency of up to a quarter means an intelligence layer cannot depend on KHIS2 aggregates for operational decisions; it must work on the most recent extracts available, roughly monthly, and on the daily working data that facilities and couriers already generate. Second, DxIntel consumes CAD scores and instrument results through TIBULIMS rather than building a parallel image or instrument pipeline, so no facility is asked to record anything twice and no new national registry is created. Data capture happens on the platform that already exists, in the formats that already exist.
 
 The access pathway is a regulated one and is treated as such. Research use of health data in the National Health Data Bank requires approval by a registered Institutional Review Board established under the National Commission for Science, Technology and Innovation Act, a NACOSTI licence, and approval from the health data controller, the Cabinet Secretary for national data and the County Executive Committee Member for county data. Any request involving personally identifiable information additionally requires an executed data sharing agreement and written consent from the data subject [17]. Kenya's Data Protection Act 2019 treats health data as sensitive personal data, and the Office of the Data Protection Commissioner's guidance note on processing health data requires a lawful basis, a documented data protection impact assessment for high-risk processing, processors engaged under contract, justified retention periods, and a data sharing agreement for research [18]. DxIntel therefore opens with fully synthetic and public datasets, adds de-identified aggregate extracts once approvals are in place, and does not request patient-identifiable data at any point.
+
+```mermaid
+flowchart TB
+  subgraph R1["At the facility"]
+    direction LR
+    A1["Presumptive case<br/>enters the queue"] --> A2["Ranked worklist<br/>with reason codes"] --> A3["Specimen collected<br/>and quality checked"]
+  end
+  subgraph R2["In the laboratory"]
+    direction LR
+    B1["Routing decision<br/>earliest completion"] --> B2["Hub laboratory<br/>remote logging and verification"] --> B3["Molecular result<br/>dispatched through TIBULIMS"]
+  end
+  subgraph R3["After the result"]
+    direction LR
+    C1["Result reaches<br/>the clinician"] --> C2["Linkage to treatment"] --> C3["County network intelligence<br/>turnaround, invalidity, stock"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```
+
+*Figure 6. The end-to-end path of a presumptive case, and where data enters it.*
 
 ## Evaluation plan and target metrics
 
@@ -119,11 +274,73 @@ One factor sits outside the team's control and has to be handled explicitly: the
 
 The pilot succeeds if, over twelve weeks, participating facilities show a presumptive-case investigation rate at least 10 percentage points above their own pre-pilot baseline, an invalid-result rate reduced by at least half relative to the platform baseline for that facility, a median specimen-to-result turnaround reduced by at least 30 percent, and confirmed-to-treatment-initiation of at least 90 percent. Model-level gates are set separately: calibration error within a defined band, no subgroup, by age, HIV status, sex and previous TB history, performing more than 5 percentage points below the overall population on sensitivity, and every output traceable to the evidence that produced it. The pilot runs in shadow mode for the first four weeks, generating worklists that clinicians see but cannot act on, so that model output can be compared with clinical judgement before it changes anything. If the gates are not met, the deployment reverts to the national algorithm order with no loss of function, and the reasons are published.
 
+```mermaid
+flowchart LR
+  Sense["Sense<br/>cascade, turnaround, invalidity,<br/>stock, dispatch, downtime"]
+  Detect["Detect<br/>exceptions and predicted failures<br/>stockout, invalid spike, courier gap"]
+  Prioritise["Prioritise<br/>rank queues by urgency,<br/>stock position and transport"]
+  Act["Act<br/>facility and county actions<br/>reallocate stock, reroute specimens"]
+  Measure["Measure<br/>endpoints against the<br/>pre-pilot baseline"]
+  Learn["Learn<br/>override patterns, model defects,<br/>subgroup performance"]
+  Sense --> Detect --> Prioritise --> Act --> Measure --> Learn --> Sense
+  Measure -->|"gates met"| Scale["Scale decision with the county"]
+  Measure -->|"gates not met"| Revert["Revert to the national algorithm order<br/>publish the reasons"]
+```
+
+*Figure 7. The monitor and adapt cycle that governs the pilot.*
+
 ## Ethics, governance, and regulatory compliance
 
 The regulatory framework is treated as design input rather than as an afterthought. Health data is sensitive personal data under the Data Protection Act 2019, and processing requires a lawful basis, a data protection impact assessment, contractual processors and justified retention [18]. Access to the national and county health data banks for research requires IRB approval, a NACOSTI licence and controller approval, with a data sharing agreement and written data-subject consent where personally identifiable information is involved [17]. Health data controllers carry explicit security duties that DxIntel inherits where it operates as a processor: firewalls and intrusion detection, regular patching of software and firmware, encryption of data at rest and in transit, physical controls, user training, breach notification to data subjects, and a documented incident response plan [17]. WHO's guidance on artificial intelligence for health requires governance structures, normative technical guidance and evidence-based adoption, and its 2025 guidance on large multi-modal models adds specific obligations for models that ingest multiple data types [19]. The AI School certificate held by the team lead covers phase one of two, and the remaining lessons are being completed before the cohort deadline.
 
 Accountability is written into the operating model rather than left to intent. The Cabinet Secretary, the county health management team and the DNTLD-P remain the controllers of all health data; DxBridge AI acts as a processor under a data sharing agreement and has no standing right to patient data. The partner organisation holds the relationship with the programme and the counties. Every automated recommendation carries an explanation, a confidence band and a named human decision-maker, and every override is retained as training signal and as an audit record. Bias is treated as a monitored property rather than a launch claim: because published CAD performance is weaker in older people and those with previous TB [7], and because the model's inputs include HIV status [1], subgroup performance is reported for every deployment and is a gate for scale-out.
+
+```mermaid
+flowchart TB
+  subgraph R1["Data categories"]
+    direction LR
+    A1["Published statistics<br/>and imagery"] --> A2["De-identified aggregates"] --> A3["Personally identifiable data"]
+  end
+  subgraph R2["Agreements and approvals"]
+    direction LR
+    B1["Data sharing agreement<br/>with the health data controller"] --> B2["Institutional review board<br/>under the NACOSTI Act"] --> B3["NACOSTI licence and<br/>controller approval"]
+  end
+  subgraph R3["Operation inside the approved scope"]
+    direction LR
+    C1["Data protection impact<br/>assessment and processors"] --> C2["Approved purpose only<br/>no onward transfer"] --> C3["Audit log, breach notification<br/>and incident response"]
+  end
+  R1 ~~~ R2
+  R2 ~~~ R3
+```
+
+*Figure 8. The data access pathway and the approvals each data category requires.*
+
+## Response to research ethics review recommendations
+
+Two ethics reviews reached this team in the course of a separate study, the hybrid deep learning framework for intracranial aneurysm detection, and both recommended substantial revision before approval. The KNH-UoN Ethics and Research Committee letter of 5 August 2026 raised thirteen points on a proposal numbered P550/06/2026, and the Aga Khan University Nairobi Institutional Scientific and Ethics Review Committee, meeting on 12 October 2026, raised nine on the same protocol. Neither review is an approval of DxIntel and neither is a substitute for the approvals DxIntel itself needs, which are listed in the risk register and are the condition of the build. What the two reviews are worth to this proposal is that they are the same questions a serious ethics committee asks of any clinical AI work in Kenya, asked of this team, in writing, by people who read the protocol. The table below records the recommendations that transfer, whether they are already met in this document, and where the rest are scheduled.
+
+Most of the transferable recommendations fall into three groups. The first is governance: which committee covers which dataset, whether a material transfer agreement exists, whether consent is sought or a waiver justified, and what happens when the model finds something a clinician missed. The second is design and data: what the study population is, what is retrospective and what prospective, how the sample size is derived, in what format the images arrive, and how the extraction is justified. The third is reporting discipline: a summary structured as background, objective, method and utility, objectives that are specific and testable, and a table that answers each reviewer point in order. DxIntel already answers the third group in this proposal and answers much of the first in the ethics section above. The second group is largely a build-phase deliverable, and the table says so rather than claiming otherwise.
+
+| Ethics review recommendation | Applies | DxIntel position |
+| --- | --- | --- |
+| Add a second supervisor from radiology to the supervisory team (KNH-UoN ERC) | Applies | Build-phase deliverable. A clinical advisory panel with a radiologist, the county TB coordinators and Ferdinand Aywa as clinical lead signs off the evaluation protocol, and the panel is named in the model card. |
+| Structure the summary as background, objective, methodology and utility, with no references in it, and make the objectives specific and testable (KNH-UoN ERC) | Applies in part | The proposal summary states background, objective and method in that order and the three pilot objectives carry a baseline, a numeric target and a twelve-week window. Its citations stay in the body where each figure is anchored, and a formal reference-free abstract is a build-phase deliverable for the evaluation protocol. |
+| Order the literature review as burden, past diagnosis and treatment, the gaps, new approaches and their testing, then why this study differs (KNH-UoN ERC) | Applies | Adopted in the evidence base annex, which runs from the cascade loss to computer-aided detection performance in Kenyan cohorts and then to the gap DxIntel addresses. |
+| State whether the design is mixed methods and say what the qualitative arm is (KNH-UoN ERC) | Applies | Adopted in the evaluation plan. DxIntel is a mixed-methods diagnostic validation study: quantitative cascade endpoints from routine data, plus clinician interviews and usability observation during the shadow phase. |
+| Name the study sites and justify their selection (KNH-UoN ERC) | Applies | Adopted. Kisumu and Siaya are named and justified on the highest TB and HIV coinfection rates, the largest presumptive caseloads and the concentration of molecular testing and imaging in the two counties. |
+| State the study population, the consent process, the inclusion and exclusion criteria and the study period (KNH-UoN ERC and ISERC) | Applies | Build-phase deliverable, with the criteria already fixed in the evaluation protocol: presumptive TB cases recorded in TIBU at the pilot facilities over a twelve-week prospective window, against a retrospective window from 2025. The consent versus waiver question is carried into the institutional review board submission rather than assumed. |
+| Show how the sample size was arrived at and widen the study period if it is too small (KNH-UoN ERC and ISERC) | Applies | Build-phase deliverable. The approach is stated: all presumptive cases at the pilot facilities over twelve weeks, with the minimum detectable effect on the investigation rate fixed before the first week, and the retrospective window extended if the count falls short. |
+| Describe data collection step by step, justify the data abstraction tool, and add a section on the risks of abstraction (KNH-UoN ERC and ISERC) | Applies in part | The access pathway and the reporting latency are described in this proposal. The extraction is specified against a published data dictionary and a documented script rather than a bespoke form, the record-retrieval runbook is a build-phase deliverable, and the risk of abstraction is carried in the risk register with the county extract as a named risk. |
+| Explain the format of the images the study retrieves (ISERC) | Applies | Adopted. The ingestion layer takes DICOM from digital radiography and the PNG and JPEG exports produced by computer-aided detection installations, normalises both, and records the source format for audit. |
+| Say whether the design is a diagnostic validation study or an experimental study (ISERC) | Applies | Adopted. DxIntel is a prospective diagnostic validation study and not an interventional trial: no clinical decision is automated, every output is a proposal to a named clinician, and the national algorithm stays in force throughout. |
+| Resolve the jurisdictional gap: name the committee that covers the data and state whether a transfer agreement exists (KNH-UoN ERC) | Applies | Adopted. DxIntel names the controller of each dataset, the Ministry of Health and the National Tuberculosis, Leprosy and Lung Disease Programme for the national systems and the county governments for county data, and requires a data sharing agreement with each controller and institutional review board registration under the NACOSTI Act before any access. No data moves before those are in place. |
+| Justify consent or request a waiver, and do not treat a no-identifiers statement as a substitute for either (KNH-UoN ERC) | Applies | Adopted. Consent and waiver are decided with the institutional review board for each pilot site and the justification is written into the submission. De-identification and retention limits are a separate control, not a substitute for that decision. |
+| State that no model output informs patient care during the study, and add an escalation protocol for incidental findings (KNH-UoN ERC) | Applies in part | The non-deployment rule is explicit: shadow mode first, no output reaches a patient, and the system falls back to the national algorithm order whenever inputs are stale or uncalibrated. The incidental-findings escalation protocol is a build-phase deliverable and is carried in the risk register as open. |
+| Treat stakeholder interviews as a separate human subjects activity with its own consent (KNH-UoN ERC) | Applies | Adopted. County staff interviews carry their own consent and are held separately from the approval that covers imaging and laboratory data. |
+| Upload the data protection impact assessment, the record of processing activities, the data use agreements and the signed transfer agreement (ISERC) | Applies | Build-phase deliverables. The data sharing agreement, the impact assessment and the processor contracts are prepared in the first two months of the build and are tracked as the highest-likelihood risk in the register. |
+| Answer the reviewers in a table with page references and resubmit within the stated window (KNH-UoN ERC and ISERC) | Applies | This table is that response. The full crosswalk, the points that do not transfer, and the two resubmission deadlines that belong to the separate aneurysm study are recorded in the ethics recommendations annex in the repository. |
+
+Three conclusions follow. First, the recommendations that transfer are feasible here: nine of the fifteen are already met in this proposal, five are build-phase deliverables that fall inside the ninety-day window, and one is met in part because it needs both a rule and a protocol. Second, the recommendations that do not transfer are the dataset-specific ones, and they should not be copied into this proposal: the hospital electronic record system, the retrieval steps from it and the transfer agreement approved by that institution's legal department belong to the aneurysm study's own data environment and have no equivalent in Kenya's TB reporting stack. Third, the two resubmission clocks are separate and both are running for the other study. The KNH-UoN review asked for three copies within four weeks of 5 August 2026, and the Aga Khan review asked for resubmission within two months of 12 October 2026 under its standard operating procedures. DxIntel's own deadline is the ATF submission deadline, and the team should not let the two sets of dates run into each other.
 
 ## Delivery roadmap and team
 
@@ -142,6 +359,38 @@ The mix is deliberate. The programme guidance calls for a user, a business lead 
 Every member has completed the AI School learning phase and holds a learning certificate, and the certificate identifiers are recorded in the team and eligibility annex. The lead's certificate is issued at 50 percent because the full certificate is unlocked only by participation in the build phase, and it records that the learning phase requirements are met, which is worth confirming with programme staff before the submission is filed.
 
 The work follows the ATF programme stages. For Stage 3, the proposal is submitted with all AI School learning completed for every member, because the programme requires every member to have finished the AI School before a team may submit [20]. For Stage 4, the warm-up exercise is built and deployed as a web application with its public URL and repository submitted for evaluation. For Stage 5, the proposal and a successful warm-up unlock mentor matching and the compute and API credits that the model work requires. For Stage 6, the 90-day build window runs to the cohort MVP deadline of 30 April 2027, with the public repository, demonstration video, slides and supporting documents submitted, and judging taking place in May 2027 and Demo Days in June 2027 [21]. Within that window the pilot sequence is: data-sharing and ethics paperwork in months one and two; offline model validation and the rules-based triage baseline in month two; shadow mode in month three; live operation with clinician review in months four through six; evaluation, public documentation and a scale-up decision in the final month.
+
+```mermaid
+gantt
+  title Indicative 90-day build plan for the pilot
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  excludes weekends
+
+  section Month 1
+  Data sharing agreement and IRB submission :crit, m1a, 2027-01-04, 28d
+  Offline validation on public imagery :crit, m1b, 2027-01-11, 21d
+  Rules baseline for triage built :m1c, 2027-01-18, 21d
+
+  section Month 2
+  Cascade replay on de-identified extracts :crit, m2a, 2027-02-01, 28d
+  Specimen routing prototype with courier link :m2b, 2027-02-08, 21d
+  Instrument event ingestion through TIBULIMS :crit, m2c, 2027-02-15, 21d
+  County baseline extraction and agreement :m2d, 2027-02-15, 14d
+
+  section Month 3
+  Pilot facilities onboarded and trained :crit, m3a, 2027-03-01, 21d
+  County dashboard and instrumented metrics :m3b, 2027-03-01, 28d
+  Shadow mode begins, no live decisions :crit, m3c, 2027-03-15, 17d
+
+  section Month 4
+  Live operation in wedge order :crit, m4a, 2027-04-01, 25d
+  Subgroup review and endpoint measurement :m4b, 2027-04-01, 25d
+  Model card and demonstration assets :m4c, 2027-04-05, 25d
+  Scale decision with the county :crit, m4d, 2027-04-26, 5d
+```
+
+*Figure 9. Indicative 90-day build plan for the pilot, with the critical path marked.*
 
 ## Risk register
 

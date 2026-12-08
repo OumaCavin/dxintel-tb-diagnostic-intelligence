@@ -26,6 +26,20 @@ Every certificate identifier above resolves on the ATF verification page at lear
 | Team formation | Recruitment closed to new join requests | Done, the team is marked complete |
 | Registered team | Registered with a partner brief assigned | Done, brief assigned to Futurelife Research Foundation |
 
+## Profile fields to complete before the eligibility check closes
+
+The roster above is what the members have confirmed directly. The ATF platform profile is a separate record, and for two members it is either incomplete or inconsistent with what the member has stated. The table records the difference so that the lead can fix it in one pass rather than discovering it in the eligibility check.
+
+| Member | Field | Platform profile shows | Member has stated | Action |
+| --- | --- | --- | --- | --- |
+| Ferdinand Aywa | Institution | Not provided | Uzima University | Complete the field on the platform |
+| Ferdinand Aywa | Education level | Secondary | Medicine and Surgery MBChB in progress, tertiary student | Correct the level on the platform |
+| Ferdinand Aywa | Field of study | Health/Medicine | Medicine and Surgery | Align the wording |
+| Ferdinand Aywa | Preferred role | Sector specialist | Matches the workstream assigned here, clinical validation and pilot-site liaison | No action, recorded for the team mix check |
+| Cavin Otieno Ouma | Institution and faculty | The ethics correspondence for the separate study is headed Department of Mathematics, Faculty of Science and Technology, University of Nairobi | Mathematics and Statistics at USIU-A | Confirm which institution holds the programme registration for the challenge and make the two records agree |
+
+Nothing in this table changes the eligibility rules as they stand. The team still has five confirmed members, two builders, three non-computing backgrounds and two female members, and the non-computing requirement is met several times over. The reason to fix the fields is that a reviewer reading the platform record, and not this annex, should see the same team the annex describes.
+
 ## The one reading point on the lead's certificate
 
 The certificate held by the team lead is issued at 50 percent and is marked phase 1 of 2. It states that the holder has met the completion requirements of the learning phase of the challenge, and the second phase, which unlocks the full certificate, is participation in the build phase. The reading to confirm with programme staff is therefore narrow: the learning phase is complete for all five members, and the lead's full certificate arrives after the build phase begins. If staff read the 40-lesson gate as requiring the full two-phase certificate, the lead's certificate is the item to resolve first, and the earliest route is to ask for the learning-phase completion to be recorded against the lead's participant identifier, ATF26-611521-KEN.

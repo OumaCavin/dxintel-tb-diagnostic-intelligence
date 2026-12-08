@@ -6,12 +6,12 @@
 | --- | --- | --- | --- | --- |
 | 1. Form a team | Registered team with confirmed members and a saved builder requirement and non-computing background | Completed | Three confirmed members, two builders, one non-computing background, one female member, three institutions | Complete |
 | 2. Choose a problem | Brief assigned and accepted | Completed | Futurelife Research Foundation brief, DxIntel | Complete |
-| 3. Submit a proposal | Proposal submitted, and every member has completed the AI School, which the programme requires before a team may submit [20] | Team deadline 2026-12-08 14:55 UTC | Submit the proposal from [../PROPOSAL.md](../PROPOSAL.md), complete the remaining lessons and certificates, link this repository | In progress |
-| 4. Team warmup | The to-do-list exercise built and deployed as a web application, with the public URL and the repository submitted for evaluation | Seven days after the proposal is completed | Build and deploy the warm-up application, keep the deployment URL in this repository | Locked until stage 3 closes |
+| 3. Submit a proposal | Proposal submitted, and every member has completed the AI School, which the programme requires before a team may submit [20] | Team deadline 2026-12-08 14:55 UTC | Proposal submitted from [../PROPOSAL.md](../PROPOSAL.md) and this repository linked to the team record; the remaining lessons and certificates are still open | Submitted, awaiting approval |
+| 4. Team warmup | The to-do-list exercise built and deployed as a web application, with the public URL and the repository submitted for evaluation | Team deadline 2026-12-15 14:29 UTC | Warm-up application built, tested and deployed at https://oumacavin.github.io/dxbridge-warmup/ with the source in https://github.com/OumaCavin/dxbridge-warmup | Complete |
 | 5. Pass evaluation | Submitted proposal plus a warm-up that passes AI evaluation, then mentor matching and the release of API credits and compute | Automatic on the review requirements | Prepare the mentor request and the compute plan while stage 3 closes | Locked |
 | 6. Build and submit | MVP submitted with the public repository, demonstration video, slides and accompanying documents | 90 days after stage 5, to the cohort MVP deadline of 30 April 2027; judging in May 2027 and demo days in June 2027 [21] | Run the pilot described in [04-evaluation-plan.md](04-evaluation-plan.md) | Locked |
 
-The learning gate is the binding constraint in stage 3. The team lead's own certificate shows phase one of two complete at 50 percent, so the remaining lessons and certificates for all three members are the priority alongside the submission itself [20].
+The proposal was submitted before the stage 3 deadline and the programme status is pending approval. The learning gate is the item still open in stage 3. The team lead's own certificate shows phase one of two complete at 50 percent, so the remaining lessons and certificates for all five members are the priority alongside the approval [20]. The stage 4 warm-up was built in parallel because it does not depend on the approval: the application is deployed at https://oumacavin.github.io/dxbridge-warmup/ and its source is in https://github.com/OumaCavin/dxbridge-warmup, as recorded in [12-warmup-application.md](12-warmup-application.md).
 
 ## 2. Ninety-day build plan
 
@@ -54,7 +54,7 @@ Recruitment is closed and the team is marked complete with five confirmed member
 The repository is structured so that the warm-up application and the MVP can be added without disturbing the proposal material.
 
 - Proposal and supporting documents stay at the root and in docs/.
-- The warm-up application is added under apps/warmup/ with its own deployment notes, and its public URL is recorded in docs/06-roadmap-and-team.md.
+- The warm-up application lives in its own public repository, https://github.com/OumaCavin/dxbridge-warmup, because the programme allows the warm-up repository to differ from the final MVP repository and it is evaluated on its own. The application sits at the root of that repository, the deployed site is https://oumacavin.github.io/dxbridge-warmup/, and the record of the build is in docs/12-warmup-application.md.
 - The MVP application is added under apps/dxintel/ with services, schemas and tests, keeping the data-access layer separate from the decision engine so that the two can be evaluated independently.
 - Public-facing artefacts, the demonstration video, the slides and the model card are added under docs/ and linked from the root README.
 

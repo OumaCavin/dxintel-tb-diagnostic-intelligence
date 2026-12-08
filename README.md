@@ -10,7 +10,7 @@
 - **Team:** DxBridge AI - Cavin Otieno Ouma (lead), Brian Kipyego, Sharon Mwangi, Joyrose Achieng, Ferdinand Aywa
 - **Programme:** ATF AI Challenge, Stage 3 proposal
 - **Partner brief:** Futurelife Research Foundation, "AI-Enabled Multimodal TB Diagnostic Intelligence System (DxIntel)"
-- **Status:** Proposal submitted for partner review, team deadline 2026-12-08 14:55 UTC
+- **Status:** Proposal submitted and awaiting approval; the stage 4 warm-up is deployed and submitted
 
 ## What DxIntel is
 
@@ -46,6 +46,7 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | [docs/diagrams/](docs/diagrams/) | The same 15 diagrams as standalone Mermaid source files |
 | [docs/09-brief-alignment.md](docs/09-brief-alignment.md) | How the proposal answers the brief as the team framed it, and where each element lives |
 | [docs/10-team-and-eligibility.md](docs/10-team-and-eligibility.md) | The five-member roster, learning certificate identifiers, the eligibility checklist and the profile fields still to complete |
+| [docs/12-warmup-application.md](docs/12-warmup-application.md) | The stage 4 warm-up application: deployment, repository, how it meets the exercise, engineering decisions and test coverage |
 | [assets/dxbridge-ai-logo.png](assets/dxbridge-ai-logo.png) | DxBridge AI team mark |
 | [docs/references.md](docs/references.md) | Annotated source list with URLs and retrieval dates |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commit format, authorship rules, repository conventions |
@@ -68,6 +69,16 @@ The programme requires every team member to complete the AI School before a team
 4. Link this repository to the team record on the ATF dashboard.
 
 After the proposal is accepted, the warm-up exercise is built and deployed as a web application with its public URL and this repository submitted for evaluation. The build phase that follows has 90 days, ending at the cohort MVP deadline of 30 April 2027, with a public repository, demonstration video, slides and supporting documents submitted for judging in May 2027.
+
+## Stage 4 warm-up
+
+The warm-up exercise is a to-do list web application called Tasklist, built with no dependencies, no build step and no backend. It is deployed and submitted for AI evaluation:
+
+- **Public deployment:** https://oumacavin.github.io/dxbridge-warmup/
+- **Public repository:** https://github.com/OumaCavin/dxbridge-warmup
+- **Record of the build:** [docs/12-warmup-application.md](docs/12-warmup-application.md)
+
+The warm-up lives in its own repository because the programme allows the warm-up repository to differ from the final MVP repository, and it is evaluated on its own. The deployed site is served by GitHub Pages from the gh-pages branch of that repository, so the running site and the committed code are the same files.
 
 ## Contribution and authorship conventions
 

@@ -30,9 +30,9 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 
 | Path | Contents |
 | --- | --- |
-| [PROPOSAL.md](PROPOSAL.md) | The Stage 3 proposal submitted to ATF, with the evidence base and the response to the partner's open questions |
+| [PROPOSAL.md](PROPOSAL.md) | The Stage 3 proposal submitted to ATF: abstract, introduction with objectives and research questions, literature review, methodology, ethics and governance, roadmap, and the partner's open questions |
 | [submission/DxIntel-proposal.docx](submission/DxIntel-proposal.docx) | Submission-ready Word version of the proposal: nine figures, a resolved table of contents, and inline citations that jump to the reference they name |
-| [submission/DxIntel-proposal.pdf](submission/DxIntel-proposal.pdf) | Submission-ready PDF version of the proposal, A4, 27 pages, with the same figures and working links |
+| [submission/DxIntel-proposal.pdf](submission/DxIntel-proposal.pdf) | Submission-ready PDF version of the proposal, A4, 28 pages, with the same figures and working links |
 | [docs/01-evidence-base.md](docs/01-evidence-base.md) | Kenya TB cascade data, county burden, machine-assisted detection evidence, facility capacity |
 | [docs/02-system-design.md](docs/02-system-design.md) | Architecture, the four operational modules, the decision engine, proposed record schemas |
 | [docs/03-data-access-and-ethics.md](docs/03-data-access-and-ethics.md) | Data pathways and latency, access permissions, governance, security duties |
@@ -44,7 +44,6 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | [docs/diagrams/](docs/diagrams/) | The same 15 diagrams as standalone Mermaid source files |
 | [docs/09-brief-alignment.md](docs/09-brief-alignment.md) | How the proposal answers the brief as the team framed it, and where each element lives |
 | [docs/10-team-and-eligibility.md](docs/10-team-and-eligibility.md) | The five-member roster, learning certificate identifiers, the eligibility checklist and the profile fields still to complete |
-| [docs/11-ethics-review-recommendations.md](docs/11-ethics-review-recommendations.md) | The ethics review recommendations that transfer to this project, the position on each one, and the deadlines that belong to the separate study |
 | [assets/dxbridge-ai-logo.png](assets/dxbridge-ai-logo.png) | DxBridge AI team mark |
 | [docs/references.md](docs/references.md) | Annotated source list with URLs and retrieval dates |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commit format, authorship rules, repository conventions |

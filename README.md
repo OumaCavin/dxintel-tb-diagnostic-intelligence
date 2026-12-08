@@ -31,8 +31,8 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | Path | Contents |
 | --- | --- |
 | [PROPOSAL.md](PROPOSAL.md) | The Stage 3 proposal submitted to ATF, with the evidence base and the response to the partner's open questions |
-| [submission/DxIntel-proposal.docx](submission/DxIntel-proposal.docx) | Submission-ready Word version of the proposal, with the table of contents and page numbers resolved |
-| [submission/DxIntel-proposal.pdf](submission/DxIntel-proposal.pdf) | Submission-ready PDF version of the proposal, A4, 19 pages |
+| [submission/DxIntel-proposal.docx](submission/DxIntel-proposal.docx) | Submission-ready Word version of the proposal: nine figures, a resolved table of contents, and inline citations that jump to the reference they name |
+| [submission/DxIntel-proposal.pdf](submission/DxIntel-proposal.pdf) | Submission-ready PDF version of the proposal, A4, 27 pages, with the same figures and working links |
 | [docs/01-evidence-base.md](docs/01-evidence-base.md) | Kenya TB cascade data, county burden, machine-assisted detection evidence, facility capacity |
 | [docs/02-system-design.md](docs/02-system-design.md) | Architecture, the four operational modules, the decision engine, proposed record schemas |
 | [docs/03-data-access-and-ethics.md](docs/03-data-access-and-ethics.md) | Data pathways and latency, access permissions, governance, security duties |
@@ -40,10 +40,11 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | [docs/05-risk-register.md](docs/05-risk-register.md) | Risks, likelihood, mitigation, owners and triggers |
 | [docs/06-roadmap-and-team.md](docs/06-roadmap-and-team.md) | ATF stage mapping, 90-day build plan, team roles, dependencies |
 | [docs/07-partner-context-call-agenda.md](docs/07-partner-context-call-agenda.md) | Agenda and questions for the brief partner and county coordinators |
-| [docs/08-diagrams.md](docs/08-diagrams.md) | All 15 architecture, data flow, governance and evaluation diagrams, rendered |
+| [docs/08-diagrams.md](docs/08-diagrams.md) | All 19 architecture, data flow, governance and evaluation diagrams, rendered |
 | [docs/diagrams/](docs/diagrams/) | The same 15 diagrams as standalone Mermaid source files |
 | [docs/09-brief-alignment.md](docs/09-brief-alignment.md) | How the proposal answers the brief as the team framed it, and where each element lives |
-| [docs/10-team-and-eligibility.md](docs/10-team-and-eligibility.md) | The five-member roster, learning certificate identifiers and the eligibility checklist |
+| [docs/10-team-and-eligibility.md](docs/10-team-and-eligibility.md) | The five-member roster, learning certificate identifiers, the eligibility checklist and the profile fields still to complete |
+| [docs/11-ethics-review-recommendations.md](docs/11-ethics-review-recommendations.md) | The ethics review recommendations that transfer to this project, the position on each one, and the deadlines that belong to the separate study |
 | [assets/dxbridge-ai-logo.png](assets/dxbridge-ai-logo.png) | DxBridge AI team mark |
 | [docs/references.md](docs/references.md) | Annotated source list with URLs and retrieval dates |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commit format, authorship rules, repository conventions |
@@ -52,9 +53,9 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 
 ## Diagrams
 
-Fifteen diagrams cover the architecture, the data flow, the governance pathway, the pilot design and the scope boundaries: system context, layered architecture, container and component view, end-to-end diagnostic data flow, the triage workflow sequence, the specimen lifecycle, the decision engine control flow, the data access pathway, the data model, the 90-day build plan, the deployment topology, the cascade leak analysis, the alignment with the four components in the team brief note, the monitor and adapt cycle, and the scope boundaries.
+Nineteen diagrams cover the architecture, the data flow, the governance pathway, the pilot design and the scope boundaries: system context, layered architecture, container and component view, end-to-end diagnostic data flow, the triage workflow sequence, the specimen lifecycle, the decision engine control flow, the data access pathway, the data model, the 90-day build plan, the deployment topology, the cascade leak analysis, the alignment with the four components in the team brief note, the monitor and adapt cycle, and the scope boundaries, plus four print layouts numbered 16 to 19 that carry the same information in horizontal stages so the text stays legible at A4 width. Those four are the figures used in the submission documents.
 
-They are stored twice. The rendered versions live in [docs/08-diagrams.md](docs/08-diagrams.md), where GitHub displays them directly. The editable sources live in [docs/diagrams/](docs/diagrams/), one file per view, each holding pure Mermaid syntax with no markdown wrapper so that it renders as a diagram rather than as code. Edit the source file, then regenerate the index.
+They are stored twice. The rendered versions live in [docs/08-diagrams.md](docs/08-diagrams.md), where GitHub displays them directly. The editable sources live in [docs/diagrams/](docs/diagrams/), one file per view, each holding pure Mermaid syntax with no markdown wrapper so that it renders as a diagram rather than as code. Edit the source file, then regenerate the index. The nine figures used in the submission documents appear in [PROPOSAL.md](PROPOSAL.md) as well, so the written proposal and the printed one show the same views.
 
 ## Stage 3 preparation
 

@@ -6,7 +6,7 @@ This annex records the five confirmed members of DxBridge AI, their learning cer
 
 | Member | Team role | Institution | Field of study | Learning certificate ID | Lessons |
 | --- | --- | --- | --- | --- | --- |
-| Cavin Otieno Ouma | Lead | United States International University Africa | Computer Science and Public Health Data Science, tertiary student | 6ae4e4d9e3db6e50820bcad8 | Learning phase complete, certificate issued at 50 percent |
+| Cavin Otieno Ouma | Lead | United States International University Africa | Computer Science and Public Health Data Science, tertiary student | 6ae4e4d9e3db6e50820bcad8 | Learning phase complete; certificate issued on entry to phase 2, the build phase |
 | Brian Kipyego | Member, builder | Jaramogi Oginga Odinga University of Science and Technology | Computer Science, IT and software engineering, recent graduate | 6ae6e04ac2fc017e1903cdc7 | All lessons complete |
 | Sharon Mwangi | Member, sector specialist | United States International University Africa | Mathematics and Statistics | 6adbcc98ac05bbd04d0783a7 | All lessons complete |
 | Joyrose Achieng | Member | Maseno University | Business and Economics, marketing management | 6b0843aecf4aa47d1a02983f | All lessons complete |
@@ -21,7 +21,7 @@ Every certificate identifier above resolves on the ATF verification page at lear
 | Team size | 3 to 5 confirmed members | Met, 5 confirmed |
 | Builder requirement | At least one qualified builder | Met, 2 builders counted, none awaiting confirmation |
 | Non-computing background | At least one non-computing study background | Met, 3 non-computing backgrounds: mathematics and statistics, business and economics, and medicine and surgery, so the requirement holds without counting the lead |
-| Learning completion | Every member completes all 40 lessons and holds a learning certificate | Met for all five, with one reading point below |
+| Learning completion | Every member completes all 40 lessons and holds a learning certificate | Met for all five; every member has since entered phase 2 of the challenge |
 | Team mix guidance | Include a user, business and impact lead | Met: Ferdinand Aywa as user and domain lead, Joyrose Achieng as business and impact lead, Brian Kipyego as builder |
 | Team formation | Recruitment closed to new join requests | Done, the team is marked complete |
 | Registered team | Registered with a partner brief assigned | Done, brief assigned to Futurelife Research Foundation |
@@ -40,13 +40,15 @@ The roster above is what the members have confirmed directly. The ATF platform p
 
 Nothing in this table changes the eligibility rules as they stand. The team still has five confirmed members, two builders, three members with non-computing study backgrounds and two female members, and the non-computing requirement is met several times over. The reason to fix the fields is that a reviewer reading the platform record, and not this annex, should see the same team the annex describes.
 
-## The one reading point on the lead's certificate
+## The lead's certificate, and the reading point that is now closed
 
-The certificate held by the team lead is issued at 50 percent and is marked phase 1 of 2. It states that the holder has met the completion requirements of the learning phase of the challenge, and the second phase, which unlocks the full certificate, is participation in the build phase. The reading to confirm with programme staff is therefore narrow: the learning phase is complete for all five members, and the lead's full certificate arrives after the build phase begins. If staff read the 40-lesson gate as requiring the full two-phase certificate, the lead's certificate is the item to resolve first, and the earliest route is to ask for the learning-phase completion to be recorded against the lead's participant identifier, ATF26-611521-KEN.
+The certificate held by the team lead, 6ae4e4d9e3db6e50820bcad8, was issued after the learning phase and is marked phase 1 of 2. That is how the platform reports a certificate earned on completing the learning phase: the holder has met the completion requirements of phase one, and the second phase, which unlocks the full certificate, is participation in the build phase.
+
+The reading point recorded earlier was therefore narrow: whether the programme's 40-lesson gate was satisfied by a certificate issued at the end of the learning phase, or whether it required the full two-phase certificate. The programme has now answered it. Every member of the team, the lead included, has entered phase 2 of the challenge, the build phase, which is what the second phase of the certificate is unlocked by. The platform moving all five members into phase 2 is the confirmation that the learning phase requirement is met for every member, so nothing further is needed from programme staff on this point.
 
 A short message for the team channel, addressed to the five members, is:
 
-> All five certificates are below for the learning completion check, with institutions and fields of study. Cavin, your certificate shows phase 1 of 2 at 50 percent because the full certificate unlocks with the build phase. Please confirm the learning phase is recorded against participant ID ATF26-611521-KEN, since the platform gates the proposal on all 40 lessons for every member.
+> All five certificates are below, with institutions and fields of study. Every member has completed the learning phase, and the platform has moved all five of us into phase 2, the build phase, which is what unlocks the full certificate. The learning gate is closed: the proposal is submitted and the warm-up is deployed. Nothing more is needed from anyone on the certificates.
 >
 > Brian Kipyego 6ae6e04ac2fc017e1903cdc7
 > Sharon Mwangi 6adbcc98ac05bbd04d0783a7
@@ -56,7 +58,7 @@ A short message for the team channel, addressed to the five members, is:
 
 ## Deadline
 
-The team's learning deadline is 2026-12-08 14:55 UTC, the same moment as the proposal submission deadline. The completion of the learning phase for every member, the certificate reading point above, the proposal submission and the linking of the GitHub repository to the team record are therefore one sequence, not four, and the first item in that sequence is the confirmation from programme staff.
+The team's learning deadline was 2026-12-08 14:55 UTC, the same moment as the proposal submission deadline. That sequence is now closed: the learning phase is complete for every member, all five members are in phase 2 of the challenge, the proposal was submitted before the deadline, and the GitHub repository is linked to the team record. The only item still outstanding in stage 3 is the programme's approval of the proposal.
 
 ## Team workstreams
 

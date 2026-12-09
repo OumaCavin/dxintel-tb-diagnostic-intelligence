@@ -72,13 +72,14 @@ After the proposal is accepted, the warm-up exercise is built and deployed as a 
 
 ## Stage 4 warm-up
 
-The warm-up exercise is a to-do list web application called Tasklist, built with no dependencies, no build step and no backend. It is deployed and submitted for AI evaluation:
+The warm-up exercise is a to-do list web application with user accounts, called Tasklist. Lists and items are held on the server, so a signed-in user sees the same data from any browser and one account can never reach another's. It is deployed and submitted for AI evaluation:
 
-- **Public deployment:** https://oumacavin.github.io/dxbridge-warmup/
+- **Public deployment:** https://dxbridge-warmup.onrender.com/
 - **Public repository:** https://github.com/OumaCavin/dxbridge-warmup
+- **Test account:** judge@dxbridge.ai / Tasklist!2026
 - **Record of the build:** [docs/12-warmup-application.md](docs/12-warmup-application.md)
 
-The warm-up lives in its own repository because the programme allows the warm-up repository to differ from the final MVP repository, and it is evaluated on its own. The deployed site is served by GitHub Pages from the gh-pages branch of that repository, so the running site and the committed code are the same files.
+The warm-up lives in its own repository because the programme allows the warm-up repository to differ from the final MVP repository, and it is evaluated on its own. The deployment builds that repository on every push, so the running service and the committed code are the same files.
 
 ## Contribution and authorship conventions
 

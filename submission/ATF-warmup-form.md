@@ -4,27 +4,42 @@ Team: DxBridge AI. Stage: 4, team warm-up. Team deadline: 2026-12-15 14:29 UTC.
 
 ## Public deployment URL
 
-https://oumacavin.github.io/dxbridge-warmup/
+https://dxbridge-warmup.onrender.com/
 
 ## Warmup GitHub repository
 
 https://github.com/OumaCavin/dxbridge-warmup
 
-The programme allows the warm-up repository to differ from the final MVP repository, so the warm-up has its own public repository with the application at the root. The deployed site is served by GitHub Pages from the gh-pages branch of that repository, which means the running application and the committed code are the same files.
+The programme allows the warm-up repository to differ from the final MVP repository, so the warm-up has its own public repository with the application at the root. The deployed service builds that repository on every push, so the running application and the committed code are the same files.
+
+## Test account
+
+| Field | Value |
+| --- | --- |
+| Email | judge@dxbridge.ai |
+| Password | Tasklist!2026 |
+
+The account is created when the service starts with an empty database. It holds two lists, "Site preparation" and "Follow-ups", with five items between them, one of them completed and the rest open, so a reviewer can start straight away. The sign-in page shows these details as well.
 
 ## What was built
 
-A to-do list web application called Tasklist: add a task with an optional priority and due date, edit it in place, complete and reopen it, filter by state with live counts, clear completed tasks, export and import the list as JSON, and keep the list between visits in browser storage. It runs on plain HTML, CSS and JavaScript modules, with no dependencies, no build step, no account and no network call. The layout is mobile first, the controls are labelled, the status line is a live region, touch targets are at least 44 pixels and colour is never the only signal.
+A to-do list web application with user accounts. A visitor signs up with an email or a username and a password, signs in, and is taken to their lists. Each list holds items that can be added, edited, completed, reopened and deleted, and the list shows how many items are still open. Completed items are struck through, dimmed and moved below the open ones. A list can be created, renamed and deleted, and deleting one asks for confirmation first.
 
-The full record is in [../docs/12-warmup-application.md](../docs/12-warmup-application.md).
+The lists and items are stored on the server in a SQLite database, not in the browser, so signing in from another device shows the same data. Every query is scoped to the signed-in account, and a request for another account's list or item is answered with 404 rather than with the data.
+
+The stack is Node 22 with the built-in HTTP server and the built-in SQLite module, and the interface is plain HTML, CSS and JavaScript modules. There are no npm dependencies, no bundler and no build step, and the application needs no API key or other secret. Passwords are hashed with scrypt, sessions are server-side records behind an HttpOnly cookie, and the deployment serves only same-origin scripts, styles and connections.
+
+The full record, including how each requirement in the brief is met, is in [../docs/12-warmup-application.md](../docs/12-warmup-application.md).
 
 ## Checks made before submitting
 
-1. The twelve tests in the warm-up repository pass on the Node built-in test runner.
-2. The deployed site was driven in a headless Chromium browser: adding tasks, completing a task, the filter counts, the overdue flag, persistence across a reload, switching filters and the keyboard shortcut all work, with no page errors and no console errors.
-3. The deployed HTML was compared byte for byte with the committed index.html, so the reviewer sees exactly the code in the repository.
+1. The forty tests in the warm-up repository pass on the Node built-in test runner, covering accounts, sessions, lists, items, the isolation between accounts, the sign-in throttle, and the fact that a password never reaches the database as text.
+2. Seventeen checks were run against the live address: the health check, the redirect of a signed-out visitor, the refusal of an unauthenticated data request, signing up, a duplicate account, a wrong password, creating a list, adding and completing an item, the open count, a second account being unable to read or change the first account's list and item, and the judge account signing in with its seeded lists. All seventeen passed.
+3. The live application was driven in a headless Chromium browser: signing up, creating a list, adding and completing items, the filters, renaming a list, signing out, signing back in with the judge account, and confirming that the second account sees only its own lists. No page errors and no console errors were raised.
 4. The deployment makes no third-party request, carries no third-party script and contains no tracking.
 
 ## Note on the exercise specification
 
-ATF had not published the exercise specification when the application was built, so it was built to the standard to-do list exercise. If ATF publishes specific requirements, the application will be adjusted to them and this repository will be updated; the deployed site is republished from the same repository by the publish script.
+ATF published the exercise brief on 2026-12-08, and the application was built to it. The requirement that decided the architecture was the one about data: lists and items must be held on the server, a user must see the same lists from another device, and one user must never be able to reach another user's data, including by editing a URL. A browser-only list cannot meet that, which is why the warm-up is a server-backed service rather than a static page.
+
+If ATF publishes anything further, the application will be adjusted to it and this repository will be updated. The deployment rebuilds from the repository on every push, so a change goes live without any further step.

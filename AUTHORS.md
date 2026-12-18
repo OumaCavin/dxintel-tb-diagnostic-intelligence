@@ -22,4 +22,4 @@ Kenya's programme data used in this repository comes from the Ministry of Health
 
 ## Personal data
 
-Member contact details are held on the ATF platform and are not published in this repository. Learning certificate identifiers are recorded in [10-team-and-eligibility.md](10-team-and-eligibility.md) because they are the evidence of team eligibility and they resolve on the public verification page.
+Member contact details are held on the ATF platform and are not published in this repository. Learning certificate identifiers are recorded in [10-team-and-eligibility.md](docs/10-team-and-eligibility.md) because they are the evidence of team eligibility and they resolve on the public verification page.

@@ -42,6 +42,7 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | [PROPOSAL.md](PROPOSAL.md) | The Stage 3 proposal submitted to ATF: abstract, introduction with objectives and research questions, literature review, methodology, ethics and governance, roadmap, and the partner's open questions |
 | [submission/DxIntel-proposal.docx](submission/DxIntel-proposal.docx) | Submission-ready Word version of the proposal: nine figures, a resolved table of contents, and inline citations that jump to the reference they name |
 | [submission/DxIntel-proposal.pdf](submission/DxIntel-proposal.pdf) | Submission-ready PDF version of the proposal, A4, 28 pages, with the same figures and working links |
+| [submission/ATF-mentor-session.md](submission/ATF-mentor-session.md) | The mentor session 1 booking, the topic submitted, and what the team sends in advance |
 | [docs/01-evidence-base.md](docs/01-evidence-base.md) | Kenya TB cascade data, county burden, machine-assisted detection evidence, facility capacity |
 | [docs/02-system-design.md](docs/02-system-design.md) | Architecture, the four operational modules, the decision engine, proposed record schemas |
 | [docs/03-data-access-and-ethics.md](docs/03-data-access-and-ethics.md) | Data pathways and latency, access permissions, governance, security duties |
@@ -66,16 +67,20 @@ Nineteen diagrams cover the architecture, the data flow, the governance pathway,
 
 They are stored twice. The rendered versions live in [docs/08-diagrams.md](docs/08-diagrams.md), where GitHub displays them directly. The editable sources live in [docs/diagrams/](docs/diagrams/), one file per view, each holding pure Mermaid syntax with no markdown wrapper so that it renders as a diagram rather than as code. Edit the source file, then regenerate the index. The nine figures used in the submission documents appear in [PROPOSAL.md](PROPOSAL.md) as well, so the written proposal and the printed one show the same views.
 
+## Programme status
+
+The proposal was submitted before the stage 3 deadline of 2026-12-08 14:55 UTC and the platform has recorded it as approved by AI. The stage 4 warm-up is built, deployed and submitted for review against the deadline of 2026-12-22 21:05 UTC. Stage 5 completes automatically once ATF verifies the warm-up, and the 90-day build clock starts after that. The first mentor session is booked for 2026-12-21 and recorded in [submission/ATF-mentor-session.md](submission/ATF-mentor-session.md).
+
 ## Stage 3 preparation
 
-The programme requires every team member to complete the AI School before a team's proposal can be submitted, and the proposal deadline for this team is 2026-12-08 14:55 UTC. The immediate sequence is:
+The programme requires every team member to complete the AI School before a team's proposal can be submitted, and the proposal deadline for this team is 2026-12-08 14:55 UTC. The sequence was:
 
-1. Submit the proposal text from [PROPOSAL.md](PROPOSAL.md) on the team dashboard.
-2. Book the partner context call using [docs/07-partner-context-call-agenda.md](docs/07-partner-context-call-agenda.md).
-3. Complete all remaining AI School lessons and confirm the learning certificates for all five members.
-4. Link this repository to the team record on the ATF dashboard.
+1. Submit the proposal text from [PROPOSAL.md](PROPOSAL.md) on the team dashboard. Done.
+2. Book the partner context call using [docs/07-partner-context-call-agenda.md](docs/07-partner-context-call-agenda.md). The one item still open.
+3. Complete all remaining AI School lessons and confirm the learning certificates for all five members. Done.
+4. Link this repository to the team record on the ATF dashboard. Done.
 
-After the proposal is accepted, the warm-up exercise is built and deployed as a web application with its public URL and this repository submitted for evaluation. The build phase that follows has 90 days, ending at the cohort MVP deadline of 30 April 2027, with a public repository, demonstration video, slides and supporting documents submitted for judging in May 2027.
+The build phase that follows has 90 days, ending at the cohort MVP deadline of 30 April 2027, with a public repository, demonstration video, slides and supporting documents submitted for judging in May 2027.
 
 ## Stage 4 warm-up
 

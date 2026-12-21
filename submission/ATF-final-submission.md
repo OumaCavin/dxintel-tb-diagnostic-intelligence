@@ -8,17 +8,17 @@ This is the working record of what the final form asks for, what is already true
 
 | Field | Requirement | State |
 | --- | --- | --- |
-| GitHub repository | One repository, added on the team page, already public | The MVP is built in the same repository as the proposal, with the application under apps/dxintel/ |
+| GitHub repository | One repository, added on the team page, already public | The MVP has its own public repository, https://github.com/OumaCavin/dxintel-mvp, which is the repository to add on the team page |
 | MP4 demo video | Required, maximum 100 MB | Not started. Script and shot list to be written once the application runs |
 | PowerPoint slides | Required | Not started. Drafted alongside the evaluation report |
 | Supporting documents | Optional, up to 10 files, 25 MB each, in PDF, Office document, TXT or CSV | Candidates are the evaluation report, the model card, the user-testing record and the data access document |
-| Licence confirmation | The form states: "We confirm the submitted code is under Apache 2.0" | Both repositories currently carry the MIT licence, so the licence has to be changed before this can be confirmed |
+| Licence confirmation | The form states: "We confirm the submitted code is under Apache 2.0" | The MVP repository is licensed under Apache 2.0 from its first commit, with a NOTICE file and conventional commits, so the confirmation is accurate |
 
 ## The licence
 
-The confirmation is a statement about the submitted code, so the repository licence has to match it. The MIT licence in this repository and in the warm-up repository does not. The licence file, the citation metadata and the licence badges are changed to Apache 2.0 as part of the switch, and the change is recorded as its own commit so the history shows when it happened.
+The confirmation is a statement about the submitted code, so the repository licence has to match it. The MVP repository therefore carries the Apache 2.0 licence from its first commit, with a NOTICE file recording the attribution, the citation metadata set to Apache-2.0 and the licence badges in the README. The proposal repository and the warm-up repository keep the MIT licence they were created under and evaluated with.
 
-Apache 2.0 is also the licence that the form's statement presumes, so it is not a choice between two workable options. It does carry one obligation that MIT does not: it asks that changes to the code be marked as such. The repository already uses conventional commits, which satisfies that.
+Apache 2.0 carries one obligation that MIT does not: section 4(b) requires modified files to carry prominent notices stating the change, and section 4(d) requires the NOTICE file to travel with any derivative work. Conventional commits with an unbroken history satisfy the change-notice obligation at project level, and the NOTICE file satisfies 4(d).
 
 ## Backward plan from 2027-03-21 14:32 UTC
 
@@ -53,4 +53,6 @@ The stage description requires the MVP to be built with mentor support and teste
 
 ## Repository
 
-The MVP application sits under apps/dxintel/ in this repository, keeping the data access layer separate from the decision engine so that the two can be evaluated independently, as planned in [../docs/06-roadmap-and-team.md](../docs/06-roadmap-and-team.md). The warm-up application stays in its own repository, where it was evaluated.
+The MVP has its own public repository, https://github.com/OumaCavin/dxintel-mvp, licensed under Apache 2.0. It is the repository to add on the team page. The application keeps the data access layer separate from the decision engine so that the two can be evaluated independently, as planned in [../docs/06-roadmap-and-team.md](../docs/06-roadmap-and-team.md), and it carries a traceability matrix that maps every binding requirement in the approved proposal to the artefact that implements it and to the test that exercises it.
+
+The proposal stays in this repository and the warm-up application stays in its own repository, where it was evaluated. Three repositories, three licences, three audiences.

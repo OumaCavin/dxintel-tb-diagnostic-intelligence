@@ -43,6 +43,7 @@ Sources and full citations are in [docs/01-evidence-base.md](docs/01-evidence-ba
 | [submission/DxIntel-proposal.docx](submission/DxIntel-proposal.docx) | Submission-ready Word version of the proposal: nine figures, a resolved table of contents, and inline citations that jump to the reference they name |
 | [submission/DxIntel-proposal.pdf](submission/DxIntel-proposal.pdf) | Submission-ready PDF version of the proposal, A4, 28 pages, with the same figures and working links |
 | [submission/ATF-mentor-session.md](submission/ATF-mentor-session.md) | The mentor session 1 booking, the topic submitted, and what the team sends in advance |
+| [submission/ATF-final-submission.md](submission/ATF-final-submission.md) | The stage 6 record: what the final form asks for, the licence confirmation, the backward plan to 2027-03-21 and the open decisions |
 | [docs/01-evidence-base.md](docs/01-evidence-base.md) | Kenya TB cascade data, county burden, machine-assisted detection evidence, facility capacity |
 | [docs/02-system-design.md](docs/02-system-design.md) | Architecture, the four operational modules, the decision engine, proposed record schemas |
 | [docs/03-data-access-and-ethics.md](docs/03-data-access-and-ethics.md) | Data pathways and latency, access permissions, governance, security duties |
@@ -69,7 +70,7 @@ They are stored twice. The rendered versions live in [docs/08-diagrams.md](docs/
 
 ## Programme status
 
-The proposal was submitted before the stage 3 deadline of 2026-12-08 14:55 UTC and the platform has recorded it as approved by AI. The stage 4 warm-up is built, deployed and submitted for review against the deadline of 2026-12-22 21:05 UTC. Stage 5 completes automatically once ATF verifies the warm-up, and the 90-day build clock starts after that. The first mentor session is booked for 2026-12-21 and recorded in [submission/ATF-mentor-session.md](submission/ATF-mentor-session.md).
+The proposal was submitted before the stage 3 deadline of 2026-12-08 14:55 UTC and the platform has recorded it as approved by AI. The stage 4 warm-up was built, deployed and assessed, and the stage 5 assessment was published on 2026-12-21 after all six criteria met the pass mark. Stage 6, build and submit, is in progress with the team deadline of 2027-03-21 14:32 UTC, ninety days from the stage 5 close, ahead of the cohort MVP deadline of 30 April 2027. The first mentor session is booked for 2026-12-21 and recorded in [submission/ATF-mentor-session.md](submission/ATF-mentor-session.md), and the final submission record, including what the form asks for and the backward plan to the deadline, is in [submission/ATF-final-submission.md](submission/ATF-final-submission.md).
 
 ## Stage 3 preparation
 

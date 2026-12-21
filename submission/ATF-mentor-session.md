@@ -26,12 +26,21 @@ The first is evidential. The validation sequence in [../docs/04-evaluation-plan.
 
 The second is sequencing. The risk register carries team capacity against the 90-day window as a medium risk with the mitigation that the rules baseline comes before the learned model. If the opposite is right, the model's validation evidence in month one is thin, and the fallback path carries the pilot.
 
+## Opening three minutes: the constraint we did not know when we wrote the topic
+
+The topic was written on 2026-12-18. The stage 5 assessment was published on 2026-12-21, which opened stage 6 with a team deadline of 2027-03-21 14:32 UTC, ninety days from that close. The evaluation sequence in the evaluation plan needs four weeks of shadow mode and twelve weeks of live operation, which is sixteen weeks and cannot fit. The retrospective replay cannot start until the data sharing agreement, the IRB submission and the NACOSTI licence are through, and none of those is under the team's control.
+
+So the session opens with one question on top of the two in the topic: given a 21 March submission date, what evidence package is credible to stand behind in March? The three options the team can build on are offline imaging validation, the retrospective replay on de-identified extracts, and a shortened shadow period of two weeks with clinician feedback on the worklist and the reason codes. If the permissions clear in January, early live data joins them. The full analysis is in [ATF-final-submission.md](ATF-final-submission.md).
+
+The mentor's answer changes what the build starts with in January, which is why it is asked first.
+
 ## What we send in advance
 
 - The proposal, [../PROPOSAL.md](../PROPOSAL.md), in the submitted Word and PDF versions.
 - The evaluation plan, [../docs/04-evaluation-plan.md](../docs/04-evaluation-plan.md).
 - The risk register, [../docs/05-risk-register.md](../docs/05-risk-register.md).
 - The system design, [../docs/02-system-design.md](../docs/02-system-design.md).
+- The final submission record and the backward plan, [ATF-final-submission.md](ATF-final-submission.md).
 
 ## What we want out of the session
 
